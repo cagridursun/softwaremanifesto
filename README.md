@@ -90,7 +90,7 @@ npm run test:acceptance
 | `npm run dev` | Development server on `127.0.0.1:3000` |
 | `npm run build` / `npm start` | Production build and local production server |
 | `npm run typecheck` | TypeScript check |
-| `npm run test:acceptance` | End-to-end acceptance test (250 checks). `-- backend` runs only the API part, `-- site` only the pages |
+| `npm run test:acceptance` | End-to-end acceptance test (253 checks). `-- backend` runs only the API part, `-- site` only the pages |
 | `npx tsx scripts/editor.ts <command>` | Editor tool (see below) |
 | `npm run purge` | Deletes records past their retention period |
 
@@ -260,6 +260,7 @@ out the person who made a suggestion. Without it the command prints the checklis
 - A signature belongs to the version that was read. The request is verified against version id and
   content hash; if the version is closed or changed, nothing is recorded and the visitor is pointed
   to the current text.
+- Once a version is published, the live site shows published versions only; drafts are working copies (`publicVersions` in `lib/content.ts`).
 - Signatures are never carried over to a new version. Old texts stay at `/surumler/<id>`.
 
 ### Local preview: the trial version

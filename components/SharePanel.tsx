@@ -22,7 +22,7 @@ type Props = {
   /** The real HTTPS origin when PUBLIC_SITE_URL is set; otherwise null. */
   publicSiteUrl: string | null;
   domainName: string | null;
-  /** Status label shown on the card and in the text, e.g. "Draft · 0.1-draft". */
+  /** Status label shown on the card and in the text, e.g. "Draft 1.1". */
   versionLabel: string;
   fileName: string;
 };

@@ -1,9 +1,10 @@
 import Link from 'next/link';
-import { repositoryUrl, siteMode } from '@/lib/settings';
+import { siteMode } from '@/lib/settings';
 import { type Locale, type Dictionary, enabledLocales, routePath } from '@/lib/i18n';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Mark } from './Mark';
 import { NavLink } from './NavLink';
+import { RepositoryLink } from './RepositoryLink';
 
 type HeaderProps = {
   locale: Locale;
@@ -44,7 +45,6 @@ export function SiteHeader({ locale, s, participationOpen }: HeaderProps) {
 }
 
 export function SiteFooter({ locale, s }: { locale: Locale; s: Dictionary }) {
-  const repository = repositoryUrl();
   const groups = [
     [
       ['/', s.site.manifesto],
@@ -71,6 +71,7 @@ export function SiteFooter({ locale, s }: { locale: Locale; s: Dictionary }) {
           <div className="footer-about">
             <p className="footer-name">{s.site.name}</p>
             <p>{s.site.footerAbout}</p>
+            <RepositoryLink s={s} />
           </div>
           <nav aria-label={s.site.footerLabel} className="footer-links">
             {groups.map((group, i) => (
@@ -80,13 +81,6 @@ export function SiteFooter({ locale, s }: { locale: Locale; s: Dictionary }) {
                     <Link href={routePath(locale, address)}>{name}</Link>
                   </li>
                 ))}
-                {i === 0 && repository ? (
-                  <li>
-                    <a href={repository} rel="noopener noreferrer">
-                      {s.site.sourceCode}
-                    </a>
-                  </li>
-                ) : null}
               </ul>
             ))}
           </nav>

@@ -825,6 +825,19 @@ details[open] > summary::after {
   }
 }
 
+.repository-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.repository-link svg {
+  flex: none;
+}
+
 /* ---------- Ranks ---------- */
 
 .ranks {

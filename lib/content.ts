@@ -423,6 +423,16 @@ function byNewest(a: Version, b: Version): number {
 
 export const allVersions = cache((): Version[] => [...archivedVersions(), ...trialVersions()].sort(byNewest));
 
+/**
+ * Versions a reader can open. On the live site drafts are working copies and are not shown once a version
+ * has been published; the preview shows everything.
+ */
+export function publicVersions(): Version[] {
+  const all = allVersions();
+  if (siteMode() !== 'live' || !all.some((v) => v.kind === 'open-for-signature')) return all;
+  return all.filter((v) => v.kind !== 'draft');
+}
+
 export function getVersion(id: string): Version | null {
   if (!isValidId(id)) return null;
   return allVersions().find((s) => s.id === id) ?? null;

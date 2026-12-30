@@ -9,7 +9,7 @@ import { publicSiteUrl } from '@/lib/settings';
 import { RichText } from '@/components/RichText';
 import { pageMetadata, resolveLocale, signableInLocale, statusName } from '@/lib/view';
 import { b, dictionary, displayVersion, formatDate, routePath } from '@/lib/i18n';
-import { currentDraft, isOpenForSignature, versionOpenForSignature, versionStatus, getVersion, versionText, draftText } from '@/lib/content';
+import { currentDraft, isOpenForSignature, versionOpenForSignature, versionStatus, getVersion, versionText, draftText, publicVersions } from '@/lib/content';
 import { signatureCount } from '@/lib/participation';
 
 type Props = { params: Promise<{ locale: string; id: string }> };
@@ -42,6 +42,7 @@ export default async function VersionPage({ params }: Props) {
   // The draft a signable version was opened from is the same text; there is one address for it.
   const twin = version.kind === 'draft' ? versionOpenForSignature() : null;
   if (twin?.kind === 'open-for-signature' && twin.contentHash === version.contentHash) redirect(routePath(locale, `/versions/${twin.id}`));
+  if (!publicVersions().some((v) => v.id === version.id)) notFound();
   const text = versionText(version, locale);
   const draft = currentDraft();
   const status = versionStatus(version, draft.meta.id);

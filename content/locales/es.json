@@ -99,15 +99,6 @@
     }
   },
   "changelog": {
-    "0.1-draft": [
-      "Se abrió a comentarios el primer borrador, compuesto por doce principios, el texto de la firma individual y los compromisos de las empresas."
-    ],
-    "0.2-draft": [
-      "Se reformularon la apertura y varios principios para que cada uno se entienda por sí solo al compartirse; se añadieron llamadas a la acción en la introducción y en la firma; se incorporaron dos compromisos más de las empresas; y se enunciaron con mayor claridad el derecho a desconectar y el derecho a organizarse."
-    ],
-    "1.0-draft": [
-      "Corrección de estilo previa a la publicación: se redactaron con más claridad once frases. El significado de los principios y de las demandas no ha cambiado."
-    ],
     "1.0": [
       "Se abrió a firmas la primera versión."
     ]

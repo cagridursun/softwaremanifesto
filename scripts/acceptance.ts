@@ -296,7 +296,7 @@ async function run(): Promise<void> {
     const sources = plainText((await a.request('/es/sources')).text);
     check('source notes are translated (es)', sources.includes(ui('es', (s) => s.site.sources)) && sources.includes('Resultado de investigación') && sources.includes('etnográfico de ocho meses'));
     const versions = plainText((await a.request('/en/versions')).text);
-    check('the change note is translated (en)', versions.includes('was opened for feedback') && versions.includes(ui('en', (s) => s.versions.history)));
+    check('the change history page is translated (en)', versions.includes(ui('en', (s) => s.versions.history)));
     const missing = await a.request('/en/boyle-bir-sayfa-yok');
     check('an unknown address returns 404 in that locale', missing.status === 404 && missing.text.includes(dictionary('en').notFound.title));
     check('an unknown locale prefix returns 404', (await a.request('/it')).status === 404);
@@ -738,7 +738,9 @@ async function run(): Promise<void> {
     const unfinished = await new Client().request('/api/signature', { method: 'POST', body: { version: '1.0', digest: newHash, consent: CONSENT.signature }, locale: 'en' });
     check('live: a language without its own notice accepts no records (503) and shows no sign button', unfinished.status === 503 && !plainText((await z.request('/en')).text).includes(dictionary('en').home.signManifesto));
     const versionList = plainText((await z.request('/surumler')).text);
-    check('the draft a signable version was opened from is not listed twice', !versionList.includes(tr((s) => s.versions.statusCurrentDraft)));
+    check('live: the version list shows published versions only, no drafts', versionList.includes(tr((s) => s.versions.version, { version: '1.0' })) && !versionList.includes(tr((s) => s.versions.statusCurrentDraft)) && !versionList.includes(tr((s) => s.versions.statusPreviousDraft)) && !versionList.includes('uzaktan çalışma araçlarının giderleri eklendi'));
+    check('live: an old draft has no public address', (await z.request(`/surumler/${DRAFT}`)).status === 404);
+    check('the change note is translated (en)', plainText((await z.request('/en/versions')).text).includes('The first version was opened for signature.'));
     editor(['version', 'close', '1.0'], fullEnv);
     const closedHome = plainText((await z.request('/')).text);
     check('after closing, the home page says that signing is closed (not "not opened yet") and keeps the count', closedHome.includes(tr((s) => s.signature.closedTitle)) && !closedHome.includes(tr((s) => s.home.notOpenedTitle)) && closedHome.includes(plural('tr', 1, dictionary('tr').signature.activeSignatures).replace(/<[^>]+>/g, '')));
@@ -994,6 +996,8 @@ async function runBackend(): Promise<void> {
     const pageStatuses = await Promise.all(pages.map(async (page) => (await new Client().request(page)).status));
     check('live: every page renders while a purpose is missing from the configuration', pageStatuses.every((x) => x === 200), pageStatuses.join());
 
+    const links = [...home.text.matchAll(/<a class="repository-link"[^>]*>/g)].map((m) => m[0]);
+    check('the hero and the footer link to the repository in a new tab', links.length === 2 && links.every((a) => a.includes('href="https://github.com/ornek/manifesto"') && a.includes('target="_blank"') && a.includes('noopener')), links.join());
     const contactPage = await person.request('/iletisim');
     check('the contact page links to the public discussions of the repository', contactPage.text.includes('href="https://github.com/ornek/manifesto/discussions"'));
 

@@ -6,6 +6,7 @@ import { SignatureBox } from '@/components/SignatureBox';
 import { ManifestoText } from '@/components/ManifestoText';
 import { SharePanel } from '@/components/SharePanel';
 import { ShareButtons } from '@/components/ShareButtons';
+import { RepositoryLink } from '@/components/RepositoryLink';
 import { RichText } from '@/components/RichText';
 import { Ranks } from '@/components/Ranks';
 import { Cloth, Mark } from '@/components/Mark';
@@ -14,7 +15,7 @@ import { purposeOpen } from '@/lib/data-processing';
 import { readLeads } from '@/lib/leads';
 import { resolveLocale, signableInLocale, readingMinutes, pageState } from '@/lib/view';
 import { b, displayVersion, plural, formatDate, routePath } from '@/lib/i18n';
-import { versionText } from '@/lib/content';
+import { publicVersions, versionText } from '@/lib/content';
 import { signatureCount, commentCounts } from '@/lib/participation';
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -84,9 +85,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 </a>
               )}
             </div>
+            <RepositoryLink s={s} />
             <p className="small">
-              {versionLabel} · {b(s.home.updated, { date: formatDate(draft.meta.updated, locale) })} · {plural(locale, readingMinutes(manifesto), s.home.readingTime)} ·{' '}
-              <Link href={routePath(locale, '/versions')}>{s.home.versionHistory}</Link>
+              {versionLabel} · {b(s.home.updated, { date: formatDate(draft.meta.updated, locale) })} · {plural(locale, readingMinutes(manifesto), s.home.readingTime)}
+              {publicVersions().length > 1 ? (
+                <>
+                  {' '}
+                  · <Link href={routePath(locale, '/versions')}>{s.home.versionHistory}</Link>
+                </>
+              ) : null}
             </p>
           </div>
         </div>

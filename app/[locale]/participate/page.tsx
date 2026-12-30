@@ -5,7 +5,7 @@ import { SuggestionForm } from '@/components/SuggestionForm';
 import { RichText } from '@/components/RichText';
 import { resolveLocale, pageMetadata, pageState, siteDictionary } from '@/lib/view';
 import { routePath } from '@/lib/i18n';
-import { allVersions } from '@/lib/content';
+import { publicVersions } from '@/lib/content';
 import { PURPOSES, dataProcessingState, localizedDataProcessing, purposeOpen } from '@/lib/data-processing';
 
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ principle?: string }> };
@@ -49,7 +49,7 @@ export default async function ParticipatePage({ params, searchParams }: Props) {
 
       <section id="my-records" className="split" aria-labelledby="my-records-title">
         <h2 id="my-records-title">{t.myRecords}</h2>
-        <ParticipationManager principleNames={principleNames} knownVersions={allVersions().map((x) => x.id)} contactChannel={local?.dataController.contactChannel ?? null} />
+        <ParticipationManager principleNames={principleNames} knownVersions={publicVersions().map((x) => x.id)} contactChannel={local?.dataController.contactChannel ?? null} />
       </section>
 
       {purposeOpen('suggestion', locale) ? (

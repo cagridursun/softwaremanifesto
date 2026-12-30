@@ -4,7 +4,7 @@ import { RichText } from '@/components/RichText';
 import { siteMode } from '@/lib/settings';
 import { resolveLocale, statusName, pageMetadata, siteDictionary } from '@/lib/view';
 import { b, plural, displayVersion, formatDate, routePath } from '@/lib/i18n';
-import { changelog, currentDraft, isOpenForSignature, versionStatus, versionText, draftText, allVersions } from '@/lib/content';
+import { changelog, currentDraft, isOpenForSignature, versionStatus, versionText, draftText, allVersions, publicVersions } from '@/lib/content';
 import { purposeOpen } from '@/lib/data-processing';
 import { signatureCount } from '@/lib/participation';
 
@@ -21,11 +21,11 @@ export default async function VersionsPage({ params }: Props) {
   const s = siteDictionary(locale);
   const t = s.versions;
   const draft = currentDraft();
-  const all = allVersions();
-  // A draft that was opened for signature unchanged is listed once, as the version that can be signed.
-  const versions = all.filter((v) => v.kind !== 'draft' || !all.some((x) => x.kind === 'open-for-signature' && x.contentHash === v.contentHash));
+  const versions = publicVersions();
   const signingOpen = purposeOpen('signature', locale);
-  const history = changelog(locale);
+  // Notes on drafts disappear together with the drafts they describe.
+  const drafts = new Set(allVersions().filter((v) => !versions.includes(v)).map((v) => v.id));
+  const history = changelog(locale).filter((entry) => !drafts.has(entry.version));
   const preview = siteMode() === 'preview';
   // Principle names are looked up in the current draft and in archived versions, so a removed principle still has a name.
   const principleName = (id: string): string => {
@@ -113,7 +113,7 @@ export default async function VersionsPage({ params }: Props) {
                     <td>
                       <time dateTime={d.date}>{formatDate(d.date, locale)}</time>
                     </td>
-                    <td>{all.some((x) => x.id === d.version) ? <Link href={routePath(locale, `/versions/${d.version}`)}>{displayVersion(d.version)}</Link> : displayVersion(d.version)}</td>
+                    <td>{versions.some((x) => x.id === d.version) ? <Link href={routePath(locale, `/versions/${d.version}`)}>{displayVersion(d.version)}</Link> : displayVersion(d.version)}</td>
                     <td>{d.principle ? principleName(d.principle) : t.wholeText}</td>
                     {/* A change note without a translation stays in Turkish and is marked with its language. */}
                     <td lang={d.digestLocale && d.digestLocale !== locale ? d.digestLocale : undefined}>{d.digest}</td>
