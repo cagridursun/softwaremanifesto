@@ -8,7 +8,7 @@ Everyone is welcome to help with the text, the translations and the code. You ca
 
 | You want to | Use |
 | --- | --- |
-| Suggest a new principle or a change to the text | [The suggestion form](https://github.com/cagridursun/softwaremanifesto/issues/new?template=suggestion.yml), or privately on [the site](https://softwaremanifesto.org) |
+| Suggest a new principle or a change to the text | [The suggestion form](https://github.com/cagridursun/softwaremanifesto/issues/new?template=suggestion.yml), or without an account through [the form on the site](https://softwaremanifesto.org/en/participate), which is published as an issue too |
 | Ask or talk about the manifesto | [Discussions](https://github.com/cagridursun/softwaremanifesto/discussions) |
 | Report a bug, a typo or a wrong translation | [Issues](https://github.com/cagridursun/softwaremanifesto/issues) |
 | Send a correction or an improvement | A pull request |

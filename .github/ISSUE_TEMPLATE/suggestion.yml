@@ -5,9 +5,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        This page is public and shows your GitHub username. Please leave out personal data and confidential workplace information. To write to the editor privately, use the form at https://softwaremanifesto.org.
+        This page is public and shows your GitHub username. Please leave out personal data and confidential workplace information. To suggest without an account and without your name, use the form at https://softwaremanifesto.org/en/participate; it is published here too.
 
-        Bu sayfa herkese açıktır ve GitHub kullanıcı adın görünür. Kişisel bilgi veya işyerine ait gizli bilgi yazma. Yalnızca editöre yazmak istersen sitedeki formu kullan: https://softwaremanifesto.org/katilim
+        Bu sayfa herkese açıktır ve GitHub kullanıcı adın görünür. Kişisel bilgi veya işyerine ait gizli bilgi yazma. Hesap açmadan ve adın görünmeden önermek istersen sitedeki formu kullan: https://softwaremanifesto.org/katilim. O da burada yayımlanır.
   - type: input
     id: principle
     attributes:
