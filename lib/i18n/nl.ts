@@ -84,7 +84,8 @@ export const nl: Dictionary = {
     next: 'Volgend principe',
     kicker: 'Principe {no} · {title}',
     proposeTitle: 'Hoe kan dit principe beter?',
-    proposeText: 'Stel een verbetering van of aanvulling op de tekst voor. Alleen de redacteur leest wat je schrijft. Wil je dat iedereen het kan lezen, plaats dan een reactie.',
+    proposeText: 'Stel een verbetering van of aanvulling op de tekst voor. Alleen de redacteur leest wat je in het formulier op deze site schrijft.',
+    proposePublic: 'Wat je op GitHub schrijft, is voor iedereen zichtbaar, samen met je gebruikersnaam.',
     back: 'Terug naar het hele manifest',
     notFound: 'Principe niet gevonden',
     ogKicker: 'Principe {no}',
@@ -183,6 +184,8 @@ export const nl: Dictionary = {
     copyFailed: 'Kopiëren is niet gelukt. Je kunt de code selecteren en zelf kopiëren.',
   },
   suggestion: {
+    github: 'Openbaar voorstellen op GitHub',
+    githubText: 'Wil je dat iedereen over je voorstel kan meepraten, zet het dan op GitHub. Je hebt een GitHub-account nodig en je gebruikersnaam is zichtbaar. Wil je het privé houden, gebruik dan het formulier hieronder.',
     warning: 'Vermeld geen persoonlijke gegevens, gezondheidsgegevens, werkgever of vertrouwelijke informatie van je werk. Alleen de redacteur leest wat je schrijft; het komt niet op de site.',
     errorTitle: 'Versturen is niet gelukt. Pas deze velden aan:',
     goToCurrentText: 'Huidige tekst lezen',

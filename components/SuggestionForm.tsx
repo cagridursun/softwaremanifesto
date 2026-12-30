@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { b, displayVersion } from '@/lib/i18n/format';
 import { useParticipation } from './ParticipationProvider';
 import { ConsentField, consentBody, withConsent } from './ConsentField';
+import { PublicSuggestionLink } from './PublicSuggestionLink';
 import { RecoveryCode } from './RecoveryCode';
 import { RichText } from './RichText';
 
@@ -14,6 +15,8 @@ type PrincipleOption = { id: string; no: number; title: string };
 type Props = {
   principles: PrincipleOption[];
   versionId: string;
+  /** Public repository; when given, the public way to suggest is offered next to this private form. */
+  repository?: string | null;
   /** Preselected principle (from the "propose a change" links): the form opens on "improve a principle". */
   initialPrinciple?: string;
 };
@@ -29,7 +32,7 @@ function charLength(text: string): number {
   return [...text.trim()].length;
 }
 
-export function SuggestionForm({ principles, versionId, initialPrinciple }: Props) {
+export function SuggestionForm({ principles, versionId, repository, initialPrinciple }: Props) {
   const { notice, consentRequired, api, updateState, s, y } = useParticipation();
   const o = s.suggestion;
   const id = useId();
@@ -126,9 +129,17 @@ export function SuggestionForm({ principles, versionId, initialPrinciple }: Prop
   if (!notice?.purposes.suggestion) return <p>{o.closed}</p>;
 
   const errorList = Object.entries(errors);
+  const chosen = kind === 'new-principle' ? undefined : principles.find((p) => p.id === principle);
 
   return (
     <form className="form" onSubmit={submit} noValidate aria-describedby={fieldId('privacy-note')}>
+      {repository ? (
+        <div className="public-suggestion">
+          <p>{o.githubText}</p>
+          <PublicSuggestionLink repository={repository} label={o.github} newTab={s.site.newTab} principle={chosen ? `${chosen.no}. ${chosen.title}` : undefined} />
+        </div>
+      ) : null}
+
       <p className="form-note" id={fieldId('privacy-note')}>
         {o.warning}
       </p>

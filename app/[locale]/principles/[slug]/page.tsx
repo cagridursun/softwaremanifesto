@@ -7,7 +7,8 @@ import { CommentPanel } from '@/components/CommentPanel';
 import { Mark } from '@/components/Mark';
 import { SharePanel } from '@/components/SharePanel';
 import { RichText } from '@/components/RichText';
-import { publicSiteUrl, publicSiteHost } from '@/lib/settings';
+import { PublicSuggestionLink } from '@/components/PublicSuggestionLink';
+import { publicSiteUrl, publicSiteHost, repositoryUrl } from '@/lib/settings';
 import { resolveLocale, pageAlternates, pageState } from '@/lib/view';
 import { OG_LOCALE, b, dictionary, displayVersion, routePath } from '@/lib/i18n';
 import { findPrinciple } from '@/lib/content';
@@ -59,6 +60,7 @@ export default async function PrinciplePage({ params }: Props) {
   const textLocale = text.locale !== locale ? text.locale : undefined;
   const fullText = current ? `${routePath(locale, '/')}#${principle.slug}` : routePath(locale, '/');
 
+  const repository = repositoryUrl();
   const lead = current ? readLeads(locale)[principle.id] : undefined;
 
   return (
@@ -150,10 +152,16 @@ export default async function PrinciplePage({ params }: Props) {
         {current && purposeOpen('suggestion', locale) ? (
           <section aria-labelledby="propose-title">
             <h2 id="propose-title">{s.principle.proposeTitle}</h2>
-            <p>{s.principle.proposeText}</p>
-            <Link className="button secondary" href={`${routePath(locale, '/participate')}?principle=${principle.id}#propose`}>
-              {s.principle.propose}
-            </Link>
+            <p>
+              {s.principle.proposeText}
+              {repository ? ` ${s.principle.proposePublic}` : null}
+            </p>
+            <div className="button-row">
+              <Link className="button secondary" href={`${routePath(locale, '/participate')}?principle=${principle.id}#propose`}>
+                {s.principle.propose}
+              </Link>
+              {repository ? <PublicSuggestionLink repository={repository} label={s.suggestion.github} newTab={s.site.newTab} principle={`${principle.no}. ${principle.title}`} /> : null}
+            </div>
           </section>
         ) : null}
       </div>

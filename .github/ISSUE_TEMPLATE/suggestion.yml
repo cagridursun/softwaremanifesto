@@ -1,0 +1,28 @@
+name: Suggest a change to the manifesto / Değişiklik öner
+description: A new principle, or a change to an existing one. Public. Türkçe veya başka bir dilde yazabilirsin.
+labels: [suggestion]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This page is public and shows your GitHub username. Please leave out personal data and confidential workplace information. To write to the editor privately, use the form at https://softwaremanifesto.org.
+
+        Bu sayfa herkese açıktır ve GitHub kullanıcı adın görünür. Kişisel bilgi veya işyerine ait gizli bilgi yazma. Yalnızca editöre yazmak istersen sitedeki formu kullan: https://softwaremanifesto.org/katilim
+  - type: input
+    id: principle
+    attributes:
+      label: Principle / İlke
+      description: Number or name. Leave empty for a new principle or the whole text. / Yeni ilke veya metnin tamamı için boş bırak.
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change? / Ne değişmeli?
+      description: If you can, write the sentence as it should read. / Yazabiliyorsan cümlenin yeni halini yaz.
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why? / Neden?
+    validations:
+      required: true

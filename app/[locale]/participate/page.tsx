@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ParticipationManager } from '@/components/ParticipationManager';
 import { SuggestionForm } from '@/components/SuggestionForm';
 import { RichText } from '@/components/RichText';
+import { repositoryUrl } from '@/lib/settings';
 import { resolveLocale, pageMetadata, pageState, siteDictionary } from '@/lib/view';
 import { routePath } from '@/lib/i18n';
 import { publicVersions } from '@/lib/content';
@@ -58,7 +59,7 @@ export default async function ParticipatePage({ params, searchParams }: Props) {
             <h2 id="propose-title">{t.proposeTitle}</h2>
             <p>{t.proposeIntro}</p>
           </div>
-          <SuggestionForm principles={principles.map((i) => ({ id: i.id, no: i.no, title: i.title }))} versionId={draft.meta.id} initialPrinciple={initialPrinciple} />
+          <SuggestionForm principles={principles.map((i) => ({ id: i.id, no: i.no, title: i.title }))} versionId={draft.meta.id} repository={repositoryUrl()} initialPrinciple={initialPrinciple} />
         </section>
       ) : null}
     </div>

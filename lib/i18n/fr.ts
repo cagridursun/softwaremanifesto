@@ -84,7 +84,8 @@ export const fr: Dictionary = {
     next: 'Principe suivant',
     kicker: 'Principe {no} · {title}',
     proposeTitle: 'Comment améliorer ce principe ?',
-    proposeText: 'Propose une correction ou un ajout au texte. Seul l’éditeur lit ce que tu écris. Si tu veux que tout le monde puisse le lire, écris un commentaire.',
+    proposeText: 'Propose une correction ou un ajout au texte. Seul l’éditeur lit ce que tu écris dans le formulaire de ce site.',
+    proposePublic: 'Ce que tu écris sur GitHub est visible par tout le monde, avec ton nom d’utilisateur.',
     back: 'Revenir au manifeste complet',
     notFound: 'Principe introuvable',
     ogKicker: 'Principe {no}',
@@ -183,6 +184,8 @@ export const fr: Dictionary = {
     copyFailed: 'La copie a échoué. Tu peux sélectionner le code et le copier à la main.',
   },
   suggestion: {
+    github: 'Proposer publiquement sur GitHub',
+    githubText: 'Si tu veux que tout le monde discute de ta proposition, écris-la sur GitHub. Il faut un compte GitHub et ton nom d’utilisateur est visible. Pour qu’elle reste privée, utilise le formulaire ci-dessous.',
     warning: 'N’écris ni informations personnelles, ni informations de santé, ni nom d’entreprise, ni informations confidentielles de ton travail. Seul l’éditeur lit ce que tu écris ; rien n’est publié sur le site.',
     errorTitle: 'L’envoi a échoué. Corrige ces champs :',
     goToCurrentText: 'Lire le texte actuel',

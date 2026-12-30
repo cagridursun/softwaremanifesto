@@ -84,7 +84,8 @@ export const de: Dictionary = {
     next: 'Nächster Grundsatz',
     kicker: 'Grundsatz {no} · {title}',
     proposeTitle: 'Was würde diesen Grundsatz besser machen?',
-    proposeText: 'Schlage eine Korrektur oder Ergänzung für den Text vor. Was du schreibst, liest nur die Redaktion. Sollen es alle lesen können, schreib einen Kommentar.',
+    proposeText: 'Schlage eine Korrektur oder Ergänzung für den Text vor. Was du in das Formular auf dieser Website schreibst, liest nur die Redaktion.',
+    proposePublic: 'Was du auf GitHub schreibst, ist zusammen mit deinem Benutzernamen für alle sichtbar.',
     back: 'Zurück zum ganzen Manifest',
     notFound: 'Grundsatz nicht gefunden',
     ogKicker: 'Grundsatz {no}',
@@ -183,6 +184,8 @@ export const de: Dictionary = {
     copyFailed: 'Kopieren nicht möglich. Du kannst den Code markieren und von Hand kopieren.',
   },
   suggestion: {
+    github: 'Öffentlich auf GitHub vorschlagen',
+    githubText: 'Wenn alle über deinen Vorschlag diskutieren sollen, schreib ihn auf GitHub. Du brauchst ein GitHub-Konto, und dein Benutzername ist sichtbar. Soll er privat bleiben, nutze das Formular unten.',
     warning: 'Schreib keine persönlichen Angaben, Gesundheitsdaten, Firmennamen oder vertraulichen Informationen aus deinem Betrieb hinein. Was du schreibst, liest nur die Redaktion; es wird nicht auf der Website veröffentlicht.',
     errorTitle: 'Nicht gesendet. Korrigiere diese Felder:',
     goToCurrentText: 'Aktuellen Text lesen',

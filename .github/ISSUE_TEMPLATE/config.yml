@@ -1,6 +1,6 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Question, opinion or suggestion / Soru, görüş veya öneri
+  - name: Question or opinion / Soru veya görüş
     url: https://github.com/cagridursun/softwaremanifesto/discussions
     about: Public conversation about the manifesto. Türkçe de yazabilirsin.
   - name: Security problem

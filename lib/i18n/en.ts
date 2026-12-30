@@ -84,7 +84,8 @@ export const en: Dictionary = {
     next: 'Next principle',
     kicker: 'Principle {no} · {title}',
     proposeTitle: 'How could this principle be better?',
-    proposeText: 'Suggest a correction or an addition to the text. Only the editor reads what you write here. If you want everyone to read it, write a comment.',
+    proposeText: 'Suggest a correction or an addition to the text. Only the editor reads what you write in the form on this site.',
+    proposePublic: 'What you write on GitHub is visible to everyone, together with your username.',
     back: 'Back to the full manifesto',
     notFound: 'Principle not found',
     ogKicker: 'Principle {no}',
@@ -183,6 +184,8 @@ export const en: Dictionary = {
     copyFailed: 'Could not copy. You can select the code and copy it yourself.',
   },
   suggestion: {
+    github: 'Suggest publicly on GitHub',
+    githubText: 'If you want everyone to discuss your suggestion, write it on GitHub. You need a GitHub account and your username is visible. To keep it private, use the form below.',
     warning: 'Do not include personal information, health information, workplace names or confidential workplace information. Only the editor reads what you write; it is not published on the site.',
     errorTitle: 'Not sent. Please correct these fields:',
     goToCurrentText: 'Read the current text',

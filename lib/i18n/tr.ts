@@ -87,7 +87,8 @@ export const tr = {
     next: 'Sonraki ilke',
     kicker: '{no}. ilke · {title}',
     proposeTitle: 'Bu ilke nasıl daha iyi olur?',
-    proposeText: 'Metin için düzeltme veya ekleme öner. Yazdığını yalnızca editör okur. Herkesin okumasını istiyorsan yorum yaz.',
+    proposeText: 'Metin için düzeltme veya ekleme öner. Sitedeki forma yazdığını yalnızca editör okur.',
+    proposePublic: 'GitHub’da yazdığını ise kullanıcı adınla birlikte herkes görür.',
     back: 'Manifestonun tamamına dön',
     notFound: 'İlke bulunamadı',
     ogKicker: '{no}. ilke',
@@ -186,6 +187,8 @@ export const tr = {
     copyFailed: 'Kopyalanamadı. Kodu seçip elle kopyalayabilirsin.',
   },
   suggestion: {
+    github: 'GitHub’da herkese açık öner',
+    githubText: 'Önerin herkesle tartışılsın istiyorsan GitHub’da yaz. GitHub hesabı gerekir ve kullanıcı adın görünür. Özel kalmasını istiyorsan aşağıdaki formu kullan.',
     warning: 'Kişisel bilgi, sağlık bilgisi, işyeri adı veya işyerine ait gizli bilgi yazma. Yazdığını yalnızca editör okur; sitede yayımlanmaz.',
     errorTitle: 'Gönderilemedi. Şu alanları düzelt:',
     goToCurrentText: 'Güncel metni oku',

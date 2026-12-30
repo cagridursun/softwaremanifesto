@@ -10,6 +10,7 @@ işimizi değiştirirken alınan kararlarda söz hakkı istediği ortak metin. S
 [Discussions](https://github.com/cagridursun/softwaremanifesto/discussions) sayfasına Türkçe yazabilirsin.
 
 - **Talk about the text:** [Discussions](https://github.com/cagridursun/softwaremanifesto/discussions)
+- **Suggest a change to the text:** [open an issue](https://github.com/cagridursun/softwaremanifesto/issues/new?template=suggestion.yml)
 - **Fix or improve something:** [CONTRIBUTING.md](CONTRIBUTING.md)
 - **Report a security problem privately:** [SECURITY.md](SECURITY.md)
 

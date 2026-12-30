@@ -998,6 +998,11 @@ async function runBackend(): Promise<void> {
 
     const links = [...home.text.matchAll(/<a class="repository-link"[^>]*>/g)].map((m) => m[0]);
     check('the hero and the footer link to the repository in a new tab', links.length === 2 && links.every((a) => a.includes('href="https://github.com/ornek/manifesto"') && a.includes('target="_blank"') && a.includes('noopener')), links.join());
+    const suggest = await person.request('/ilkeler/mahremiyet');
+    check('a principle page offers the public suggestion form with the principle filled in', suggest.text.includes('href="https://github.com/ornek/manifesto/issues/new?template=suggestion.yml&amp;title=11.+Mahremiyet%3A+&amp;principle=11.+Mahremiyet"'));
+    check('the GitHub mark is really drawn', /class="github-mark"[^>]*><path[^>]* d="M8 0/.test(suggest.text) && !/ d=""/.test(suggest.text));
+    const both = await person.request('/katilim');
+    check('the private suggestion form names the public way next to it', both.text.includes('issues/new?template=suggestion.yml') && both.text.includes('<textarea'));
     const contactPage = await person.request('/iletisim');
     check('the contact page links to the public discussions of the repository', contactPage.text.includes('href="https://github.com/ornek/manifesto/discussions"'));
 

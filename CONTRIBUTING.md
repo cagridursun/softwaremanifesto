@@ -2,13 +2,14 @@
 
 Everyone is welcome to help with the text, the translations and the code. You can write in any language; Turkish and English get the fastest answers.
 
-**Türkçe:** Soru, görüş ve öneri için [Discussions](https://github.com/cagridursun/softwaremanifesto/discussions) sayfasını, hata bildirmek veya değişiklik göndermek için issue ve pull request kullan. Türkçe yazabilirsin.
+**Türkçe:** Değişiklik önermek için [öneri formunu](https://github.com/cagridursun/softwaremanifesto/issues/new?template=suggestion.yml), soru ve görüş için [Discussions](https://github.com/cagridursun/softwaremanifesto/discussions) sayfasını, hata bildirmek veya değişiklik göndermek için issue ve pull request kullan. Türkçe yazabilirsin.
 
 ## Where to write
 
 | You want to | Use |
 | --- | --- |
-| Ask, comment, suggest a principle or a change in meaning | [Discussions](https://github.com/cagridursun/softwaremanifesto/discussions) |
+| Suggest a new principle or a change to the text | [The suggestion form](https://github.com/cagridursun/softwaremanifesto/issues/new?template=suggestion.yml), or privately on [the site](https://softwaremanifesto.org) |
+| Ask or talk about the manifesto | [Discussions](https://github.com/cagridursun/softwaremanifesto/discussions) |
 | Report a bug, a typo or a wrong translation | [Issues](https://github.com/cagridursun/softwaremanifesto/issues) |
 | Send a correction or an improvement | A pull request |
 | Report a security problem | Privately, see [SECURITY.md](SECURITY.md) |
@@ -18,7 +19,7 @@ Everything here is public and stays public. Do not post personal data, confident
 ## The text of the manifesto
 
 - The Turkish text (`content/manifesto/tr.md`) is the source; translations follow it.
-- Changes in **meaning** (a new, removed, stronger or weaker demand) are discussed first, in Discussions. The manifesto has twelve principles.
+- Changes in **meaning** (a new, removed, stronger or weaker demand) are discussed first, in an issue. The manifesto has twelve principles.
 - Typos and clearer wording can go straight into a pull request. Say why the new wording is better.
 - Do not touch `content/versions/`. Those are the archived copies people signed or read, and they never change. A maintainer gives the new text a version id with the editor tool.
 - Translations: fix what sounds unnatural or differs from the Turkish. The current translations were made with AI and have not all been read by a native speaker, so this is very useful help. The same applies to the interface texts in `lib/i18n/`.
