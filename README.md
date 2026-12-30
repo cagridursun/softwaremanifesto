@@ -33,7 +33,7 @@ Website of the *Software Labour Manifesto for the Age of Artificial Intelligence
 them, suggest changes, sign a version that is open for signature, share the manifesto or a single
 principle, and follow related news and research.
 
-The manifesto is a **draft** written in Turkish. The site is published in Turkish, English, Spanish,
+**Version 1.0** of the manifesto is published and open for signature. It was written in Turkish. The site is published in Turkish, English, Spanish,
 French, Dutch and German; the Turkish text is the source and prevails over every translation.
 
 By default it runs as a **local preview** with synthetic records. Going live is described step by step
@@ -122,7 +122,7 @@ data/                SQLite files and trial versions (git-ignored, created on de
 | --- | --- |
 | `content/manifesto/tr.md` | The **single** Markdown source of the manifesto: intro, 12 principles, individual signature, company commitments, source list. Titles and body are never copied into components; pages, share cards and Open Graph images are generated from this file. |
 | `content/manifesto/<locale>.md` | Translations (`en`, `es`, `fr`, `nl`, `de`), same structure as `tr.md`. |
-| `content/manifesto/meta.json` | Validated metadata: version id, draft status, update date, content hash (SHA-256), the **explicit slug mapping** of principles and the state of each translation. |
+| `content/manifesto/meta.json` | Validated metadata: version id, update date, content hash (SHA-256), the **explicit slug mapping** of principles and the state of each translation. |
 | `content/leads/<locale>.json` | One-sentence summary of each principle for the overview and share cards. Not part of the signed text. |
 | `content/versions/<id>/` | Immutable copy of every version (`tr.md`, translations, `version.json`). |
 | `content/versions/changelog.json` | Public change history (date, version, principle, editor’s note). |
@@ -204,18 +204,22 @@ npx tsx scripts/editor.ts translation approve en,de
 
 ## 4. Changing the text and bumping the version
 
+A published version never changes. To revise the manifesto, the editor prepares the next version in the
+working text and then publishes it (section 5). The editor tool calls this working text `draft`; readers
+never see it on the live site.
+
 The version id changes **together with** the content:
 
 1. Edit `content/manifesto/tr.md` (and `meta.json` if principles were added or removed). Update the
    translations you can.
-2. Seal the draft and record the change:
+2. Seal the working text and record the change:
 
 ```bash
-npx tsx scripts/editor.ts draft seal 0.2-draft --summary "Retention period added to the privacy principle." --principle mahremiyet --locales en,de --reviewed
+npx tsx scripts/editor.ts draft seal 1.1-draft --summary "Retention period added to the privacy principle." --principle mahremiyet --locales en,de --reviewed
 ```
 
 This validates text and mapping, writes the content hash to `meta.json`, creates the immutable copy
-under `content/versions/0.2-draft/` and appends a row to `changelog.json`. `--locales` names the
+under `content/versions/1.1-draft/` and appends a row to `changelog.json`. `--locales` names the
 translations you updated for the new text (`all` for every locale); the rest become `stale`.
 
 More than one principle changed in the same version:
@@ -248,36 +252,33 @@ out the person who made a suggestion. Without it the command prints the checklis
 
 ---
 
-## 5. Versions, drafts and signatures
+## 5. Versions and signatures
 
-| State | Actions shown to visitors |
-| --- | --- |
-| **Draft** | Read, share, suggest a change, and comment when comments are switched on |
-| **Version open for signature** | The same, plus signing and the total of signatures. Nothing invites to sign unless a signature can really be given (`canSign` in `lib/view.ts`) |
+Version 1.0 is the first published version. Visitors can read, share and sign it, suggest changes and
+comment. A sign button appears only where a signature can really be given (`canSign` in `lib/view.ts`).
 
-- Draft support (a **reaction**) is no longer offered in the interface; existing records can still be withdrawn and never count as signatures.
 - Each principle has a short comment thread: public, without names, text only (2–500 characters, no links), one separate consent choice (`comment` purpose). On the home page the "N comments" toggle of each principle expands the thread in place (composer, newest 3, then "view all" loads the rest in the same place); the principle page shows the same thread open at `#comments`; there is no separate comments page. Authors delete their own comments in place or from the records page; the editor moderates with `comment list|hide|unhide|delete` and `report list|dismiss`. Every comment has a report form. In live mode comments are **off** until `purposes.comment.enabled` is `true`; have a lawyer check the duties of a site that hosts public comments first. `comment seed-demo` adds 5 synthetic comments to principle 1 in the preview database.
 - A signature belongs to the version that was read. The request is verified against version id and
   content hash; if the version is closed or changed, nothing is recorded and the visitor is pointed
   to the current text.
-- Once a version is published, the live site shows published versions only; drafts are working copies (`publicVersions` in `lib/content.ts`).
-- Signatures are never carried over to a new version. Old texts stay at `/surumler/<id>`.
+- The live site lists published versions only (`publicVersions` in `lib/content.ts`).
+- Signatures are never carried over to a new version. Earlier published texts stay at `/surumler/<id>`.
 
 ### Local preview: the trial version
 
 In preview mode the app marks a copy of the current sealed text as a **trial version**
-(`0.1-draft` → `0.1-trial`) so that signing and withdrawing can be exercised end to end. The copy
+(`1.0-draft` → `1.0-trial`) so that signing and withdrawing can be exercised end to end. The copy
 lives in `data/trial-versions/`, its records in `data/preview-trial.sqlite`; nothing from the trial
 ever reaches the live database (`data/manifesto.sqlite`).
 
-### Live use: opening a version for signature
+### Live use: publishing a version
 
-In live mode signing is enabled only for a version the editor explicitly opened:
+In live mode signing is enabled only for a version the editor explicitly opened. This is how the next one is
+published; opening it closes the previous version:
 
 ```powershell
 $env:SITE_MODE = 'live'
-npx tsx scripts/editor.ts version open 1.0 --summary "First version opened for signature." --reviewed
-npx tsx scripts/editor.ts version close 1.0
+npx tsx scripts/editor.ts version open 1.1 --summary "What changed since 1.0." --reviewed
 ```
 
 ---
@@ -300,7 +301,7 @@ npx tsx scripts/editor.ts suggestion status <id> accepted --rationale "Will be h
 ```
 
 ```bash
-npx tsx scripts/editor.ts suggestion implemented <id> --version 0.2-draft
+npx tsx scripts/editor.ts suggestion implemented <id> --version 1.1-draft
 ```
 
 ```bash
@@ -310,7 +311,7 @@ npx tsx scripts/editor.ts suggestion delete <id> --yes
 - `<id>` may be the full id or a unique prefix. The list shows the interface locale each suggestion was written in.
 - Statuses: `under-review` (initial), `in-consideration`, `accepted`, `not-included`. The last two
   require `--rationale`, which only the author sees on their own **Take part** screen.
-- Accepting only records the editorial decision. The text changes when the editor edits `tr.md` and seals a new draft.
+- Accepting only records the editorial decision. The text changes when the editor edits `tr.md` and publishes a new version.
 - Do not paste `suggestion show` output into the repository, shared documents or external AI services.
 
 ---
@@ -439,7 +440,7 @@ publish, or restrict `SITE_LOCALES`.
 | Session token hash | `sessions` | Access to own records | The token itself lives only in the cookie |
 | Recovery code hash | `participants.recovery_hash` | Access from another device | The code is never stored in plain text |
 | Signature: version, content hash, locale, time | `signatures` | Support per version and its total | May reveal opinions (see 11.4) |
-| Reaction: principle or draft, time | `reactions` | Support for the draft | Not a signature |
+| Reaction: principle or text, time | `reactions` | Support given before signing existed; no longer offered | Not a signature |
 | Comment: principle, text, locale, time | `comments` | Public, anonymous comment | Free text; the author is never shown, only the author’s browser sees which comments are theirs |
 | Suggestion: title, text, rationale, principle, version, locale, status, editor note | `suggestions` | Editorial review | Free text; may contain unexpected personal data |
 | Consent: purpose, text version, notice version, locale, time | `consents` | Record of explicit consent | One row per purpose |
