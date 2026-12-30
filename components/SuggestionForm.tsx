@@ -45,6 +45,7 @@ export function SuggestionForm({ principles, versionId, repository, initialPrinc
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<{ text: string; address?: string } | null>(null);
   const [success, setSuccess] = useState('');
+  const [issueUrl, setIssueUrl] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [recoveryCode, setRecoveryCode] = useState<string | null>(null);
   const key = useRef('');
@@ -86,6 +87,7 @@ export function SuggestionForm({ principles, versionId, repository, initialPrinc
     event.preventDefault();
     if (submitting.current) return; // a double click must not duplicate the suggestion
     setSuccess('');
+    setIssueUrl(null);
     setFormError(null);
     const h = validate();
     setErrors(h);
@@ -115,7 +117,9 @@ export function SuggestionForm({ principles, versionId, repository, initialPrinc
     }
     updateState((previous) => withConsent(previous, notice, 'suggestion', consent));
     if (typeof result.data.recoveryCode === 'string') setRecoveryCode(result.data.recoveryCode);
-    setSuccess(result.data.isNew === false || result.data.duplicate ? o.successDuplicate : kind === 'feedback' ? o.successFeedback : o.successSuggestion);
+    const sent = result.data.suggestion;
+    setIssueUrl(sent?.issueUrl ?? null);
+    setSuccess(result.data.isNew === false || result.data.duplicate ? o.successDuplicate : sent?.published ? (sent.issueUrl ? o.published : o.queued) : kind === 'feedback' ? o.successFeedback : o.successSuggestion);
     key.current = newKey();
     setTitle('');
     setText('');
@@ -127,13 +131,14 @@ export function SuggestionForm({ principles, versionId, repository, initialPrinc
   };
 
   if (!notice?.purposes.suggestion) return <p>{o.closed}</p>;
+  const { published } = notice.purposes.suggestion;
 
   const errorList = Object.entries(errors);
   const chosen = kind === 'new-principle' ? undefined : principles.find((p) => p.id === principle);
 
   return (
     <form className="form" onSubmit={submit} noValidate aria-describedby={fieldId('privacy-note')}>
-      {repository ? (
+      {repository && !published ? (
         <div className="public-suggestion">
           <p>{o.githubText}</p>
           <PublicSuggestionLink repository={repository} label={o.github} newTab={s.site.newTab} principle={chosen ? `${chosen.no}. ${chosen.title}` : undefined} />
@@ -141,7 +146,7 @@ export function SuggestionForm({ principles, versionId, repository, initialPrinc
       ) : null}
 
       <p className="form-note" id={fieldId('privacy-note')}>
-        {o.warning}
+        <RichText text={o.warning} />
       </p>
 
       <div ref={summaryRef} tabIndex={-1} className="error-summary-wrap">
@@ -291,7 +296,14 @@ export function SuggestionForm({ principles, versionId, repository, initialPrinc
       <div role="status" aria-live="polite">
         {success ? (
           <p className="success" ref={successRef} tabIndex={-1}>
-            {success} <RichText text={o.successTail} a={(c) => <Link href={`${y('/participate')}#my-records`}>{c}</Link>} />
+            {success}{' '}
+            {issueUrl ? (
+              <a href={issueUrl} target="_blank" rel="noopener noreferrer">
+                {o.openIssue}
+                <span className="visually-hidden"> ({s.site.newTab})</span>
+              </a>
+            ) : null}{' '}
+            <RichText text={o.successTail} a={(c) => <Link href={`${y('/participate')}#my-records`}>{c}</Link>} />
           </p>
         ) : null}
       </div>

@@ -1,5 +1,6 @@
 import { identityDeletedResponse, requireSession } from '@/lib/api';
 import { transaction } from '@/lib/db';
+import { syncGitHub } from '@/lib/github';
 import { enforceRateLimit, endpoint, reply } from '@/lib/security';
 import { deleteParticipant, myRecords } from '@/lib/participation';
 import { findSession } from '@/lib/session';
@@ -31,5 +32,6 @@ export const DELETE = endpoint({ mutates: true }, (request) => {
   const session = requireSession(request);
   enforceRateLimit(request, 'participation-delete', 10, 600, session.tokenHash);
   transaction(() => deleteParticipant(session.participantId));
+  void syncGitHub();
   return identityDeletedResponse(request, { deleted: true }, true);
 });

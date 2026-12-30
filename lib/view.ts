@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { publicSiteUrl } from './settings';
 import type { Metadata } from 'next';
 import { dataProcessingState, purposeOpen } from './data-processing';
+import { withPublishedSuggestions } from './i18n/published-suggestions';
 import { withoutComments } from './i18n/without-comments';
 import { DEFAULT_LOCALE, type Locale, type Dictionary, b, isLocale, enabledLocales, OG_LOCALE, dictionary, displayVersion, routePath } from './i18n';
 import { type CurrentDraft, type Manifesto, type Version, type VersionStatus, type LocalizedText, allVersions, currentDraft, versionOpenForSignature, versionText, draftText } from './content';
@@ -14,10 +15,13 @@ export function resolveLocale(value: string): Locale {
   return value;
 }
 
-/** The dictionary for pages: while public comments are switched off, texts that describe them are replaced. */
+/** The dictionary for pages: texts that describe comments or private suggestions are replaced when the configuration says otherwise. */
 export function siteDictionary(locale: Locale): Dictionary {
   const s = dictionary(locale);
-  return dataProcessingState().config?.purposes.comment.enabled ? s : withoutComments(locale, s);
+  const purposes = dataProcessingState().config?.purposes;
+  const comments = !!purposes?.comment.enabled;
+  const base = comments ? s : withoutComments(locale, s);
+  return purposes?.suggestion.publishToGitHub ? withPublishedSuggestions(locale, base, comments) : base;
 }
 
 export type PageState = {

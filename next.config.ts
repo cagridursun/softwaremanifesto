@@ -26,7 +26,7 @@ const nextConfig: NextConfig = {
   // The container image uses the standalone server; "next start" does not work with it, so it is opt-in.
   output: process.env.NEXT_OUTPUT === 'standalone' ? 'standalone' : undefined,
   // The tracer follows run-time paths too far. Records, secrets and live details must never end up in a build.
-  outputFileTracingExcludes: { '/**': ['./data/**', './tmp/**', './deploy/**', './docs/**', './.env*', './README.md', './config/data-processing.json', './config/data-processing.??.json'] },
+  outputFileTracingExcludes: { '/**': ['./data/**', './tmp/**', './deploy/**', './docs/**', './.env*', './README.md', './config/data-processing.json', './config/data-processing.??.json', './config/github-app.json'] },
   // No page uses the image optimizer; without this its public endpoint would resize images for anyone.
   images: { unoptimized: true },
   async headers() {

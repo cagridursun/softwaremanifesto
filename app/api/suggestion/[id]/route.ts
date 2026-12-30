@@ -1,5 +1,6 @@
 import { identityDeletedResponse, requireSession } from '@/lib/api';
 import { transaction } from '@/lib/db';
+import { syncGitHub } from '@/lib/github';
 import { RequestError, readBody, enforceRateLimit, endpoint, reply } from '@/lib/security';
 import { isRecordId, deleteParticipantIfEmpty, getSuggestion, editSuggestion, withdrawConsentIfUnused, withdrawSuggestion } from '@/lib/participation';
 import { suggestionFields } from '@/lib/suggestion-validation';
@@ -36,5 +37,6 @@ export const DELETE = endpoint<Context>({ mutates: true }, async (request, { par
     return { consentWithdrawn, deleted: deleteParticipantIfEmpty(session.participantId) };
   });
   if (!result) throw NOT_FOUND();
+  void syncGitHub();
   return identityDeletedResponse(request, { withdrawnMessage: true, consentWithdrawn: result.consentWithdrawn }, result.deleted);
 });

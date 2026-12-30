@@ -18,6 +18,8 @@ data/
 !.env.example
 config/data-processing.json
 config/data-processing.??.json
+# Private key of the GitHub App that opens the issues
+config/github-app.json
 
 # Temporary output
 tmp/

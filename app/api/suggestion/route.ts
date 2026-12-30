@@ -1,13 +1,14 @@
 import { participationResponse, requireCollection } from '@/lib/api';
 import { transaction } from '@/lib/db';
 import { RequestError, readBody, errorMessage, enforceRateLimit, requestLocale, endpoint, reply } from '@/lib/security';
-import { ensureParticipant, addSuggestion, verifyConsent, isIdempotencyKeyUsed } from '@/lib/participation';
+import { ensureParticipant, addSuggestion, getSuggestion, verifyConsent, isIdempotencyKeyUsed } from '@/lib/participation';
 import { validateSuggestionInput } from '@/lib/suggestion-validation';
+import { suggestionsPublished, syncGitHubBriefly } from '@/lib/github';
 import { findSession } from '@/lib/session';
 
 export const dynamic = 'force-dynamic';
 
-/** Submits a proposed principle or feedback. The initial status is "under review"; only the editor sees the raw text. */
+/** Submits a proposed principle or feedback. The initial status is "under review". It becomes a public GitHub issue when the configuration says so; otherwise only the editor sees the raw text. */
 export const POST = endpoint({ mutates: true }, async (request) => {
   const body = await readBody(request);
   const session = findSession(request);
@@ -32,7 +33,11 @@ export const POST = endpoint({ mutates: true }, async (request) => {
   const result = transaction(() => {
     const context = ensureParticipant(session);
     verifyConsent(context.participantId, 'suggestion', config, body.consent, locale);
-    return { context, ...addSuggestion(context.participantId, input, key, config.noticeVersion, locale) };
+    return { context, ...addSuggestion(context.participantId, input, key, config.noticeVersion, locale, suggestionsPublished()) };
   });
+  if (result.suggestion.published && !result.suggestion.issueUrl) {
+    await syncGitHubBriefly();
+    result.suggestion = getSuggestion(result.context.participantId, result.suggestion.id) ?? result.suggestion;
+  }
   return participationResponse(request, { suggestion: result.suggestion, isNew: result.isNew }, result.context, result.isNew ? 201 : 200);
 });

@@ -18,6 +18,8 @@ export type PurposeConfig = {
   consentText: string;
   consentTextVersion: string;
   retentionDays: number;
+  /** Suggestions only: publish each one as an issue in the public repository (lib/github.ts). The texts must say so. */
+  publishToGitHub?: boolean;
 };
 
 export type DataProcessingConfig = {
@@ -93,6 +95,8 @@ function resolvePurposes(config: DataProcessingConfig, live: boolean): DataProce
   return { ...config, purposes };
 }
 
+const namesGitHub = (text: unknown) => typeof text === 'string' && /github/i.test(text);
+
 const APPROVAL_MISSING = 'Approval by the data controller (approver and date)';
 
 /** Lists what is missing from the configuration. In live mode the forms stay closed unless this list is empty. A purpose that is switched off needs no texts. */
@@ -129,6 +133,7 @@ export function findMissing(config: Partial<DataProcessingConfig> | null, live: 
       requireThat(isFilled(a.consentText), `${on} explicit consent text`);
       requireThat(isFilled(a.consentTextVersion), `${on} explicit consent text version`);
     }
+    if (a.publishToGitHub) requireThat(namesGitHub(a.consentText), `${on} the consent text must name GitHub, because "publishToGitHub" is on`);
   }
   requireThat(isPositiveDays(config.session?.idleDays), 'Session retention period');
   requireThat(isFilled(config.securityLog?.description) && isPositiveDays(config.securityLog?.retentionDays), 'Security log description and retention');
@@ -259,7 +264,7 @@ export function localizedDataProcessing(config: DataProcessingConfig, locale: Lo
   const local = mergeTranslation(config, translation);
   // The legal basis and the consent text version cannot be changed by a translation.
   for (const purpose of PURPOSES) {
-    local.purposes[purpose] = { ...local.purposes[purpose], enabled: config.purposes[purpose].enabled, legalBasis: config.purposes[purpose].legalBasis, consentTextVersion: config.purposes[purpose].consentTextVersion, retentionDays: config.purposes[purpose].retentionDays };
+    local.purposes[purpose] = { ...local.purposes[purpose], enabled: config.purposes[purpose].enabled, publishToGitHub: config.purposes[purpose].publishToGitHub, legalBasis: config.purposes[purpose].legalBasis, consentTextVersion: config.purposes[purpose].consentTextVersion, retentionDays: config.purposes[purpose].retentionDays };
   }
   return { config: local, textLocale: locale };
 }
@@ -288,11 +293,14 @@ export function missingTranslations(config: DataProcessingConfig, locale: Locale
   };
   const purposes = Object.fromEntries(PURPOSES.filter((p) => config.purposes[p].enabled).map((p) => [p, config.purposes[p]]));
   walk({ ...config, purposes }, translation, '');
+  // A translation that still promises privacy must not collect consent for publication.
+  const translated = translation.purposes as Partial<Record<Purpose, Partial<PurposeConfig>>> | undefined;
+  if (purposes.suggestion?.publishToGitHub && !namesGitHub(translated?.suggestion?.consentText)) missing.push('purposes.suggestion.consentText (must name GitHub)');
   return missing;
 }
 
 /** What a form needs to know about one purpose. */
-export type NoticePurpose = { name: string; description: string; consentRequired: boolean; consentText: string; consentTextVersion: string; retentionDays: number };
+export type NoticePurpose = { name: string; description: string; consentRequired: boolean; consentText: string; consentTextVersion: string; retentionDays: number; published: boolean };
 
 /** The short privacy summary shown next to forms; safe to send to the browser. */
 export type NoticeSummary = {
@@ -321,6 +329,7 @@ export function noticeSummary(locale: Locale = DEFAULT_LOCALE): NoticeSummary {
       consentText: a.consentText,
       consentTextVersion: a.consentTextVersion,
       retentionDays: a.retentionDays,
+      published: a.publishToGitHub === true,
     };
   }
   return { collectionOpen: true, synthetic: config.synthetic, noticeVersion: config.noticeVersion, dataController: config.dataController.name, textLocale, purposes };

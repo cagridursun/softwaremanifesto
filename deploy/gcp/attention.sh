@@ -16,7 +16,9 @@ const n = (sql, ...a) => db.prepare(sql).get(...a).n;
 const day = new Date(Date.now() - 864e5).toISOString();
 console.log(
   n("SELECT COUNT(*) AS n FROM comment_reports WHERE decision IS NULL"),
-  n("SELECT COUNT(*) AS n FROM suggestions WHERE status = ?", "under-review"),
+  // GitHub tells the owner about published ones itself. Counted here: private ones, those still waiting to be
+  // published, and withdrawn issues that only the owner can delete.
+  n("SELECT (SELECT COUNT(*) FROM suggestions WHERE status = ? AND github_issue IS NULL) + (SELECT COUNT(*) FROM github_removals WHERE blanked IS NOT NULL) AS n", "under-review"),
   n("SELECT COUNT(*) AS n FROM comments WHERE created >= ?", day));
 ' </dev/null)
 set -- "${1:-}" $COUNTS

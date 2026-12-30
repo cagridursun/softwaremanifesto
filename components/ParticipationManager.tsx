@@ -162,7 +162,7 @@ export function ParticipationManager({ principleNames, knownVersions, contactCha
                         {kindNames[suggestion.kind]}
                         {suggestion.title ? `: ${suggestion.title}` : ''}
                       </p>
-                      <span className={`badge status-${suggestion.status}`}>{statusNames[suggestion.status]}</span>
+                      <span className={`badge status-${suggestion.status}`}>{suggestion.issueUrl && suggestion.status === 'under-review' ? t.issuePublished : statusNames[suggestion.status]}</span>
                     </div>
                     <p className="small">
                       {suggestion.principle ? `${targetName(`principle:${suggestion.principle}`).name} · ` : ''}
@@ -191,8 +191,18 @@ export function ParticipationManager({ principleNames, knownVersions, contactCha
                       <p className="editor-note">
                         <strong>{t.editorNote}</strong> {suggestion.editorNote}
                       </p>
-                    ) : suggestion.status === 'under-review' ? (
+                    ) : suggestion.status === 'under-review' && !suggestion.published ? (
                       <p className="small">{t.notReviewed}</p>
+                    ) : null}
+                    {suggestion.issueUrl ? (
+                      <p className="small">
+                        <a href={suggestion.issueUrl} target="_blank" rel="noopener noreferrer">
+                          {s.suggestion.openIssue}
+                          <span className="visually-hidden"> ({s.site.newTab})</span>
+                        </a>
+                      </p>
+                    ) : suggestion.published ? (
+                      <p className="small">{t.issueQueued}</p>
                     ) : null}
                     {suggestion.implementedIn ? (
                       <p className="editor-note">
@@ -202,7 +212,7 @@ export function ParticipationManager({ principleNames, knownVersions, contactCha
                     ) : null}
                     {editingId === suggestion.id ? null : approval === `suggestion:${suggestion.id}` ? (
                       <div className="button-row">
-                        <button type="button" data-confirm className="button danger button-small" onClick={() => perform(`/api/suggestion/${suggestion.id}`, 'DELETE', {}, t.suggestionWithdrawn)}>
+                        <button type="button" data-confirm className="button danger button-small" onClick={() => perform(`/api/suggestion/${suggestion.id}`, 'DELETE', {}, suggestion.published ? t.issueWithdrawn : t.suggestionWithdrawn)}>
                           {t.confirmWithdrawDelete}
                         </button>
                         <button type="button" className="button secondary button-small" onClick={() => setApproval(null)}>
@@ -211,7 +221,7 @@ export function ParticipationManager({ principleNames, knownVersions, contactCha
                       </div>
                     ) : (
                       <div className="button-row">
-                        {suggestion.status === 'under-review' ? (
+                        {suggestion.status === 'under-review' && !suggestion.published ? (
                           <button type="button" className="button secondary button-small" aria-label={itemLabel(t.edit, suggestion.title ?? suggestion.text)} onClick={() => setEditingId(suggestion.id)}>
                             {t.edit}
                           </button>

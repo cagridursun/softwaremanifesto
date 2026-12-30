@@ -7,6 +7,7 @@ import { CommentPanel } from '@/components/CommentPanel';
 import { Mark } from '@/components/Mark';
 import { SharePanel } from '@/components/SharePanel';
 import { RichText } from '@/components/RichText';
+import { suggestionsPublished } from '@/lib/github';
 import { PublicSuggestionLink } from '@/components/PublicSuggestionLink';
 import { publicSiteUrl, publicSiteHost, repositoryUrl } from '@/lib/settings';
 import { resolveLocale, pageAlternates, pageState } from '@/lib/view';
@@ -60,7 +61,8 @@ export default async function PrinciplePage({ params }: Props) {
   const textLocale = text.locale !== locale ? text.locale : undefined;
   const fullText = current ? `${routePath(locale, '/')}#${principle.slug}` : routePath(locale, '/');
 
-  const repository = repositoryUrl();
+  // While suggestions from the form are published on GitHub, one button is enough.
+  const repository = suggestionsPublished() ? null : repositoryUrl();
   const lead = current ? readLeads(locale)[principle.id] : undefined;
 
   return (

@@ -11,7 +11,9 @@
  * With ACCEPTANCE_STANDALONE=1 it drives the standalone server of a build made with NEXT_OUTPUT=standalone.
  */
 import { type ChildProcess, spawn, spawnSync } from 'node:child_process';
+import { createVerify, generateKeyPairSync } from 'node:crypto';
 import fs from 'node:fs';
+import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { type Dictionary, type Locale, b, dictionary, displayVersion, plural } from '../lib/i18n';
@@ -772,6 +774,63 @@ async function sql(file: string, body: (database: import('node:sqlite').Database
   }
 }
 
+type FakeIssue = { number: number; node_id: string; title: string; body: string; labels: string[]; state: string };
+
+/** The few GitHub endpoints the site uses, on this machine. "mode" makes them fail in the ways the real ones can. */
+async function fakeGitHub() {
+  const { publicKey, privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048, publicKeyEncoding: { type: 'spki', format: 'pem' }, privateKeyEncoding: { type: 'pkcs1', format: 'pem' } });
+  const github = {
+    mode: 'ok' as 'ok' | 'down' | 'cut' | 'slow' | 'no-delete',
+    issues: new Map<number, FakeIssue>(),
+    created: [] as string[],
+    creating: false,
+    valid: true,
+    url: '',
+    credentials: { appId: '123', installationId: '456', privateKey },
+    close: () => server.close(),
+  };
+  let last = 0;
+  const server = http.createServer(async (request, response) => {
+    let raw = '';
+    for await (const part of request) raw += part;
+    const body = raw ? JSON.parse(raw) : {};
+    const reply = (status: number, data?: unknown) => response.writeHead(status, { 'Content-Type': 'application/json' }).end(data === undefined ? '' : JSON.stringify(data));
+    if (github.mode === 'down') return void reply(503, {});
+    const token = (request.headers.authorization ?? '').replace('Bearer ', '');
+    if (request.url === '/app/installations/456/access_tokens') {
+      const [head, claims, signature] = token.split('.');
+      github.valid &&= createVerify('RSA-SHA256').update(`${head}.${claims}`).verify(publicKey, signature, 'base64url') && JSON.stringify(body) === '{"repositories":["manifesto"],"permissions":{"issues":"write"}}';
+      return void reply(201, { token: 'installation-token', expires_at: new Date(Date.now() + 3_600_000).toISOString() });
+    }
+    github.valid &&= token === 'installation-token';
+    const number = Number(/^\/repos\/ornek\/manifesto\/issues\/(\d+)$/.exec(request.url ?? '')?.[1]);
+    const issue = github.issues.get(number);
+    if (request.url === '/graphql') {
+      if (github.mode === 'no-delete') return void reply(200, { data: { deleteIssue: null }, errors: [{ type: 'FORBIDDEN' }] });
+      for (const x of github.issues.values()) if (x.node_id === body.variables.id) github.issues.delete(x.number);
+      return void reply(200, { data: { deleteIssue: {} } });
+    }
+    if (request.method === 'POST' && request.url === '/repos/ornek/manifesto/issues') {
+      const slow = github.mode === 'slow';
+      const cut = github.mode === 'cut';
+      github.creating = true;
+      if (slow) await new Promise((r) => setTimeout(r, 1200));
+      const fresh: FakeIssue = { number: (last += 1), node_id: `node-${last}`, title: body.title, body: body.body, labels: body.labels, state: 'open' };
+      github.issues.set(fresh.number, fresh);
+      github.created.push(fresh.body);
+      github.creating = false;
+      return void (cut ? response.destroy() : reply(201, fresh));
+    }
+    if (request.method === 'GET' && request.url?.startsWith('/repos/ornek/manifesto/issues?')) return void reply(200, [...github.issues.values()].reverse());
+    if (!issue) return void reply(404, {});
+    if (request.method === 'PATCH') Object.assign(issue, { title: body.title, body: body.body, state: body.state });
+    reply(200, issue);
+  });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  github.url = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
+  return github;
+}
+
 const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
 
 async function runBackend(): Promise<void> {
@@ -1042,7 +1101,102 @@ async function runBackend(): Promise<void> {
     await stopServer();
   }
 
-  section('B8. Broken surroundings');
+  section('B8. Suggestions as GitHub issues');
+  {
+    const github = await fakeGitHub();
+    const config = path.join(TMP, 'backend-github-config');
+    const liveData = path.join(TMP, 'backend-github');
+    fs.mkdirSync(config);
+    const sample = JSON.parse(fs.readFileSync(path.join(ROOT, 'config', 'data-processing.preview.json'), 'utf8')) as Row;
+    const write = (suggestion: Row) => fs.writeFileSync(path.join(config, 'data-processing.json'), JSON.stringify({ ...sample, noticeVersion: 'test-1', synthetic: false, approval: { controllerApproved: true, approvedBy: 'Acceptance test', date: '2026-12-30' }, purposes: { ...sample.purposes, suggestion: { ...sample.purposes.suggestion, ...suggestion } } }));
+    const publicTexts = { publishToGitHub: true, consentText: 'Önerimin GitHub’da yayımlanmasına açık rıza veriyorum.', consentTextVersion: 'suggestion-consent-public' };
+    const live = { ...env, SITE_MODE: 'live', CONFIG_DIR: config, DATA_DIR: liveData, PUBLIC_SITE_URL: 'https://manifesto.ornek-yayin.org', PUBLIC_REPOSITORY_URL: 'https://github.com/ornek/manifesto', GITHUB_API_URL: github.url, GITHUB_SYNC_SECONDS: '1' };
+    const database = path.join(liveData, 'manifesto.sqlite');
+    const until = async (condition: () => unknown) => {
+      for (let i = 0; i < 60 && !condition(); i += 1) await new Promise((r) => setTimeout(r, 150));
+      return !!condition();
+    };
+    let n = 0;
+    const send = (client: Client, text: string, more: Row = {}) => client.request('/api/suggestion', { method: 'POST', body: { kind: 'feedback', version: draftId, text, idempotencyKey: `github-test-key-${(n += 1)}`, consent: { textVersion: publicTexts.consentTextVersion }, ...more } });
+    const issueWith = (text: string) => [...github.issues.values()].find((x) => x.body.includes(text));
+
+    write({});
+    await startServer(live);
+    const earlier = new Client();
+    const privateOne = await send(earlier, 'Yalnız editör için yazılmış görüş.', { consent: CONSENT.suggestion });
+    check('while the switch is off a suggestion stays private', privateOne.status === 201 && privateOne.data.suggestion.published === 0 && !github.issues.size && !plainText((await earlier.request('/katilim')).text).includes('herkese açık yayımlanır'));
+    write({ publishToGitHub: true });
+    check('publishing without a consent text that names GitHub closes collection', (await send(new Client(), 'Rıza metni eksikken gönderim.')).status === 503);
+    write(publicTexts);
+    check('the launch check asks for the key of the app', /FAIL\s+Suggestions on GitHub/.test(editor(['launch', 'check'], live).output));
+    fs.writeFileSync(path.join(config, 'github-app.json'), JSON.stringify(github.credentials));
+    check('and accepts it', /PASS\s+Suggestions on GitHub/.test(editor(['launch', 'check'], live).output));
+
+    const page = await earlier.request('/katilim');
+    check('the form says that the text becomes public and offers no second way', plainText(page.text).includes('Yazdığın herkese açık yayımlanır') && !page.text.includes('issues/new?template'));
+    check('the privacy page no longer says that only the editor reads suggestions', !plainText((await earlier.request('/gizlilik')).text).includes('yalnızca editör okur'));
+    check('the old consent does not cover publication', (await send(earlier, 'Eski rızayla yeni gönderim denemesi.', { consent: undefined })).status === 422);
+
+    const person = new Client();
+    const hostile = 'Selam @cagri ve ornek/manifesto#1, https://spam.example <img src=x> ![a](b) **kalın**\n\n    # başlık';
+    const sent = await send(person, hostile, { kind: 'improve-principle', principle: 'privacy', rationale: 'Gerekçe metni burada duruyor.' });
+    const issue = issueWith('Gerekçe metni burada duruyor');
+    check('sending opens an issue and returns its address', sent.status === 201 && sent.data.suggestion.issueUrl === `https://github.com/ornek/manifesto/issues/${issue?.number}` && github.issues.size === 1, JSON.stringify(sent.data));
+    check('the issue names the principle and carries the labels', !!issue?.title.startsWith('11. Mahremiyet: ') && issue.labels.join() === 'suggestion,from-site', issue?.title);
+    // GitHub shows a title as plain text, so there only mentions, references and links matter.
+    const active = /@cagri|#1\b|https:\/\/spam/;
+    check('the text cannot mention, link, embed or format anything', !!issue && !active.test(issue.title) && !active.test(issue.body) && !/(?<!\\)<img|!\[a|\*\*kalın/.test(issue.body) && issue.body.includes('kalın'), issue?.body);
+    const stored: Row = {};
+    await sql(database, (d) => Object.assign(stored, d.prepare('SELECT id, participant_id, github_ref FROM suggestions WHERE github_issue IS NOT NULL').get()));
+    check('nothing that points to the participant is in the issue', !!issue && !issue.body.includes(stored.id) && !issue.body.includes(stored.participant_id) && stored.github_ref !== stored.id);
+    check('the private suggestion was not published', !issueWith('Yalnız editör için'));
+    const change = await person.request(`/api/suggestion/${sent.data.suggestion.id}`, { method: 'PATCH', body: { text: 'Yayımdan sonra değiştirme denemesi.', rationale: 'Gerekçe olarak bu yeterli.' } });
+    check('a published suggestion cannot be edited in place', change.status === 409 && change.data.code === 'publishedNotEditable');
+    await person.request(`/api/suggestion/${sent.data.suggestion.id}`, { method: 'DELETE' });
+    check('withdrawing deletes the issue', await until(() => github.issues.size === 0));
+
+    github.mode = 'down';
+    const waiting = await send(person, 'GitHub kapalıyken yazılan görüş.');
+    check('while GitHub is down the suggestion is kept and marked as waiting', waiting.status === 201 && waiting.data.suggestion.published === 1 && waiting.data.suggestion.issueUrl === null);
+    github.mode = 'ok';
+    check('it is published once GitHub is back', await until(() => issueWith('GitHub kapalıyken')));
+
+    github.mode = 'cut';
+    await send(person, 'Yanıtı yolda kaybolan görüş.');
+    github.mode = 'ok';
+    let linked = false;
+    for (let i = 0; i < 40 && !linked; i += 1) {
+      await new Promise((r) => setTimeout(r, 150));
+      linked = !!(await person.request('/api/participation')).data.records.suggestions.find((x: Row) => x.text.startsWith('Yanıtı yolda'))?.issueUrl;
+    }
+    check('an issue whose reply was lost is found again, not opened twice', linked && [...github.issues.values()].filter((x) => x.body.includes('Yanıtı yolda')).length === 1);
+
+    github.mode = 'slow';
+    const race = send(person, 'Yayımlanırken geri çekilen görüş.');
+    let raceId = '';
+    await until(() => github.creating);
+    await sql(database, (d) => (raceId = (d.prepare("SELECT id FROM suggestions WHERE text LIKE 'Yayımlanırken%'").get() as Row).id));
+    await person.request(`/api/suggestion/${raceId}`, { method: 'DELETE' });
+    github.mode = 'ok';
+    await race;
+    check('a suggestion withdrawn while it is being published leaves no issue', (await until(() => github.created.some((x) => x.includes('Yayımlanırken')))) && (await until(() => !issueWith('Yayımlanırken'))));
+
+    github.mode = 'no-delete';
+    await person.request('/api/participation', { method: 'DELETE', body: {} });
+    check('where the app may not delete, the text is taken out and the issue closed', await until(() => github.issues.size === 2 && [...github.issues.values()].every((x) => x.body === '' && x.state === 'closed')));
+    github.issues.clear();
+    let left = 1;
+    for (let i = 0; i < 40 && left; i += 1) {
+      await new Promise((r) => setTimeout(r, 150));
+      await sql(database, (d) => (left = (d.prepare('SELECT COUNT(*) AS n FROM github_removals').get() as Row).n));
+    }
+    check('the reminder disappears once the owner has deleted the issues', left === 0);
+    check('every request was signed with the key of the app and asked for issues only', github.valid);
+    await stopServer();
+    github.close();
+  }
+
+  section('B9. Broken surroundings');
   {
     const broken = path.join(TMP, 'backend-broken');
     fs.mkdirSync(broken);

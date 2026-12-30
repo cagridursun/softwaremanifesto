@@ -3,8 +3,9 @@ import path from 'node:path';
 import { currentDraft, versionOpenForSignature, versionText, draftText } from './content';
 import { dataProcessingState, controllerContact, missingTranslations } from './data-processing';
 import { db } from './db';
+import { gitHubCredentials } from './github';
 import { DEFAULT_LOCALE, enabledLocales } from './i18n/locales';
-import { dataDir, publicSiteUrl, searchIndexingEnabled, securityContact, siteMode } from './settings';
+import { dataDir, publicSiteUrl, repositoryUrl, searchIndexingEnabled, securityContact, siteMode } from './settings';
 
 export type LaunchCheck = { name: string; state: 'pass' | 'fail' | 'note'; detail: string };
 
@@ -44,6 +45,9 @@ export function launchChecks(): LaunchCheck[] {
     for (const locale of translated) {
       const missing = missingTranslations(config, locale);
       check(`Notice and consent texts (${locale})`, !missing.length, 'complete', `config/data-processing.${locale}.json lacks: ${missing.join(', ')}`);
+    }
+    if (config.purposes.suggestion.enabled && config.purposes.suggestion.publishToGitHub) {
+      check('Suggestions on GitHub', repositoryUrl() !== null && gitHubCredentials() !== null, 'published as issues', 'PUBLIC_REPOSITORY_URL or config/github-app.json is missing: suggestions would wait and never be published');
     }
     const on = Object.entries(config.purposes).filter(([, p]) => p.enabled).map(([name]) => name);
     result.push({ name: 'Open purposes', state: 'note', detail: `${on.join(', ') || 'none'}${config.purposes.comment.enabled ? '' : ' (public comments are switched off)'}` });

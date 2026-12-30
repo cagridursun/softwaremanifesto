@@ -5,6 +5,7 @@ data
 **/.env
 config/data-processing.json
 config/data-processing.??.json
+config/github-app.json
 deploy
 **/*.sqlite*
 

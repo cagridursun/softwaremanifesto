@@ -126,3 +126,17 @@ rm backups/restore.sqlite
 ```
 
 `after-restore` deletes or hides again whatever was deleted or hidden after the backup was made. Never delete or replace `tombstones.sqlite`; it holds that list. Rehearse a restore once before launch.
+
+## Suggestions as GitHub issues (optional)
+
+By default only the editor reads suggestions. To open each one as a public issue instead:
+
+1. In `config/data-processing.json` and its five translations, rewrite the texts of `purposes.suggestion`, the recipients and the cross-border transfer: the text becomes public and goes to GitHub in the United States. Give the consent text a new `consentTextVersion` and the notice a new version, and have a lawyer read them. Do not set the switch yet.
+2. On your own machine, run `npx tsx scripts/github-app.ts https://github.com/<owner>/<name> https://<site>` and open the address it prints. GitHub asks you to create the app and to install it; choose only this repository. The key is saved to `config/github-app.json`, which git ignores.
+3. Create the labels `suggestion` and `from-site` in the repository.
+4. Copy the configuration files and `github-app.json` to `config/` on the server, readable by user 1000 only.
+5. Set `"publishToGitHub": true` under `purposes.suggestion`. It takes effect at once. `launch check` confirms the key, and that every translated consent text names GitHub.
+
+Suggestions sent before the switch stay private. If GitHub does not answer, a suggestion waits and is sent again every five minutes; at most 30 new issues are opened per hour. Withdrawing a suggestion deletes its issue. Where GitHub does not let the app delete, the app empties and closes the issue, and the daily email counts it until you delete it by hand (its old text stays in the edit history until then).
+
+To stop, set the switch back to `false` with the earlier texts. Withdrawals keep working as long as the key is there.

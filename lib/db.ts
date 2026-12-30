@@ -116,6 +116,15 @@ BEGIN
   DELETE FROM comment_reports WHERE comment_id = OLD.id AND decision IS NULL;
 END;
 
+-- Issues on GitHub that belong to a deleted suggestion and must go too. "blanked" is set when only the text could be removed.
+CREATE TABLE IF NOT EXISTS github_removals (
+  ref TEXT PRIMARY KEY,
+  issue INTEGER,
+  node TEXT,
+  created TEXT NOT NULL,
+  blanked TEXT
+);
+
 -- Security events without identifiers: kind and time only.
 CREATE TABLE IF NOT EXISTS security_events (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -141,6 +150,12 @@ const ADDED_COLUMNS: [string, string, string][] = [
   ['signatures', 'locale', "TEXT NOT NULL DEFAULT 'tr'"],
   ['consents', 'locale', "TEXT NOT NULL DEFAULT 'tr'"],
   ['suggestions', 'locale', "TEXT NOT NULL DEFAULT 'tr'"],
+  // github_ref is only set when the suggestion was given for publication (lib/github.ts).
+  ['suggestions', 'github_ref', 'TEXT'],
+  ['suggestions', 'github_tried', 'TEXT'],
+  ['suggestions', 'github_issue', 'INTEGER'],
+  ['suggestions', 'github_node', 'TEXT'],
+  ['suggestions', 'github_url', 'TEXT'],
   ['comments', 'hidden_at', 'TEXT'],
   ['comments', 'hidden_reason', 'TEXT'],
   ['comments', 'hidden_note', 'TEXT'],
@@ -152,6 +167,16 @@ function ensureColumns(database: DatabaseSync): void {
     if (!existing.some((m) => m.name === column)) database.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`);
   }
 }
+
+/** However a suggestion is deleted (author, editor, purge, erasure of all records, restore), its issue is queued for removal. Needs the added columns. */
+const AFTER_COLUMNS = `
+CREATE TRIGGER IF NOT EXISTS suggestions_github_cleanup AFTER DELETE ON suggestions
+WHEN OLD.github_ref IS NOT NULL AND OLD.github_tried IS NOT NULL
+BEGIN
+  INSERT OR IGNORE INTO github_removals (ref, issue, node, created)
+  VALUES (OLD.github_ref, OLD.github_issue, OLD.github_node, strftime('%Y-%m-%dT%H:%M:%fZ', 'now'));
+END;
+`;
 
 /** Databases created before comments existed have a CHECK on consents.purpose that rejects "comment"; the table is rebuilt once. */
 function migrateConsentPurposes(database: DatabaseSync): void {
@@ -181,6 +206,7 @@ function prepareSchema(database: DatabaseSync, schema: string, migrate: boolean)
     database.exec(schema);
     if (migrate) {
       ensureColumns(database);
+      database.exec(AFTER_COLUMNS);
       migrateConsentPurposes(database);
     }
     database.exec('COMMIT');

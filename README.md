@@ -286,8 +286,13 @@ npx tsx scripts/editor.ts version open 1.1 --summary "What changed since 1.0." -
 
 ## 6. Reviewing suggestions (editor)
 
-Raw suggestion text is only readable through this local tool. There is no public endpoint, admin
-screen or list; the tool does not work over the network and sends nothing to external services.
+Suggestions are private unless `purposes.suggestion.publishToGitHub` is `true` in the data processing
+configuration. While it is on, each new one is opened as an issue by a GitHub App (`lib/github.ts`), without
+anything that points to its author; withdrawing it removes the issue, and older private suggestions are never
+published. The consent text must name GitHub, otherwise collection stays closed. Setup: `docs/launch-runbook.md`.
+
+While suggestions are private, raw text is only readable through this local tool. There is no public
+endpoint, admin screen or list; the tool does not work over the network and sends nothing to external services.
 
 ```bash
 npx tsx scripts/editor.ts suggestion list

@@ -329,17 +329,21 @@ export type SuggestionRecord = {
   updated: string;
   /** Interface locale the suggestion was submitted in. */
   locale: string;
+  /** 1 when it was given for publication on GitHub; issueUrl is null until the issue exists. */
+  published: 0 | 1;
+  issueUrl: string | null;
 };
 
 const SUGGESTION_COLUMNS = `id, kind, principle_id AS principle, version_id AS version, title, text, rationale, status,
-  editor_note AS editorNote, implemented_in AS implementedIn, created, updated, locale`;
+  editor_note AS editorNote, implemented_in AS implementedIn, created, updated, locale,
+  github_ref IS NOT NULL AS published, github_url AS issueUrl`;
 
 function suggestionDigest(g: SuggestionInput): string {
   return digest([g.kind, g.versionId ?? '', g.principleId ?? '', g.title ?? '', g.text, g.rationale ?? ''].join('␟'));
 }
 
-/** A repeated idempotency key or identical content does not create a second record. */
-export function addSuggestion(participantId: string, g: SuggestionInput, idempotencyKey: string, noticeVersion: string, locale: Locale = 'tr'): { suggestion: SuggestionRecord; isNew: boolean } {
+/** A repeated idempotency key or identical content does not create a second record. "publish" marks it for a public GitHub issue. */
+export function addSuggestion(participantId: string, g: SuggestionInput, idempotencyKey: string, noticeVersion: string, locale: Locale = 'tr', publish = false): { suggestion: SuggestionRecord; isNew: boolean } {
   const content = suggestionDigest(g);
   const existing = db()
     .prepare(`SELECT ${SUGGESTION_COLUMNS} FROM suggestions WHERE participant_id = ? AND (idempotency_key = ? OR content_hash = ?)`)
@@ -349,10 +353,10 @@ export function addSuggestion(participantId: string, g: SuggestionInput, idempot
   const now = new Date().toISOString();
   db()
     .prepare(
-      `INSERT INTO suggestions (id, participant_id, kind, principle_id, version_id, title, text, rationale, idempotency_key, content_hash, notice_version, created, updated, locale)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO suggestions (id, participant_id, kind, principle_id, version_id, title, text, rationale, idempotency_key, content_hash, notice_version, created, updated, locale, github_ref)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
-    .run(id, participantId, g.kind, g.principleId, g.versionId, g.title, g.text, g.rationale, idempotencyKey, content, noticeVersion, now, now, locale);
+    .run(id, participantId, g.kind, g.principleId, g.versionId, g.title, g.text, g.rationale, idempotencyKey, content, noticeVersion, now, now, locale, publish ? randomId() : null);
   return { suggestion: getSuggestion(participantId, id)!, isNew: true };
 }
 
@@ -365,10 +369,11 @@ export function getSuggestion(participantId: string, id: string): SuggestionReco
   return (db().prepare(`SELECT ${SUGGESTION_COLUMNS} FROM suggestions WHERE id = ? AND participant_id = ?`).get(id, participantId) as SuggestionRecord | undefined) ?? null;
 }
 
-/** Right to rectification: the author can correct the text before the review starts. */
+/** Right to rectification: the author can correct the text before the review starts. An issue keeps a public edit history, so a published one is withdrawn and sent again. */
 export function editSuggestion(participantId: string, id: string, fields: { title: string | null; text: string; rationale: string | null }): SuggestionRecord | null {
   const existing = getSuggestion(participantId, id);
   if (!existing) return null;
+  if (existing.published) throw new RequestError(409, 'publishedNotEditable');
   if (existing.status !== 'under-review') {
     throw new RequestError(409, 'notEditable');
   }
