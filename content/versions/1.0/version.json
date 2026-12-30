@@ -1,0 +1,122 @@
+{
+  "id": "1.0",
+  "kind": "open-for-signature",
+  "contentHash": "sha256:ed9f4e2aa7c24b0d6d0cdfe9bcc954aad6854763d251b758d9b02ae61210bd51",
+  "date": "2026-12-30",
+  "openedAt": "2026-12-30T13:08:23.645Z",
+  "closedAt": null,
+  "draftId": "1.0-draft",
+  "principles": [
+    {
+      "no": 1,
+      "id": "labour-value",
+      "slug": "yazilim-emeginin-degeri",
+      "aliases": []
+    },
+    {
+      "no": 2,
+      "id": "future-of-profession",
+      "slug": "yazilim-mesleginin-gelecegi",
+      "aliases": []
+    },
+    {
+      "no": 3,
+      "id": "productivity-gains",
+      "slug": "verimlilik-hedefleri-ve-kazanimlarin-paylasimi",
+      "aliases": []
+    },
+    {
+      "no": 4,
+      "id": "workload-rest",
+      "slug": "is-yukunun-siniri-ve-dinlenme-hakki",
+      "aliases": []
+    },
+    {
+      "no": 5,
+      "id": "fair-evaluation",
+      "slug": "adil-ve-aciklanabilir-degerlendirme",
+      "aliases": []
+    },
+    {
+      "no": 6,
+      "id": "learning-time",
+      "slug": "yeni-araclari-ogrenmek-icin-zaman-ve-erisim",
+      "aliases": []
+    },
+    {
+      "no": 7,
+      "id": "value-of-education",
+      "slug": "yazilim-egitiminin-degeri",
+      "aliases": []
+    },
+    {
+      "no": 8,
+      "id": "entering-profession",
+      "slug": "meslege-giris-ve-deneyim-kazanma",
+      "aliases": []
+    },
+    {
+      "no": 9,
+      "id": "having-a-say",
+      "slug": "donusum-kararlarinda-soz-hakki",
+      "aliases": []
+    },
+    {
+      "no": 10,
+      "id": "quality-responsibility",
+      "slug": "kalite-sorumlulugu-ve-karar-yetkisi",
+      "aliases": []
+    },
+    {
+      "no": 11,
+      "id": "privacy",
+      "slug": "mahremiyet",
+      "aliases": []
+    },
+    {
+      "no": 12,
+      "id": "open-source",
+      "slug": "acik-kaynak-ve-topluluk-emegi",
+      "aliases": []
+    }
+  ],
+  "sections": [
+    {
+      "order": 1,
+      "id": "individual-signature",
+      "anchor": "bireysel-imzamiz"
+    },
+    {
+      "order": 2,
+      "id": "company-commitments",
+      "anchor": "sirketlerin-taahhutleri"
+    },
+    {
+      "order": 3,
+      "id": "sources",
+      "anchor": "kaynaklar"
+    }
+  ],
+  "translations": {
+    "en": {
+      "sourceHash": "sha256:ed9f4e2aa7c24b0d6d0cdfe9bcc954aad6854763d251b758d9b02ae61210bd51",
+      "contentHash": "sha256:8cae97a05dffca0b90b9a318004ccf42f029ed786b70d67ab64460655124fef7"
+    },
+    "es": {
+      "sourceHash": "sha256:ed9f4e2aa7c24b0d6d0cdfe9bcc954aad6854763d251b758d9b02ae61210bd51",
+      "contentHash": "sha256:26d518851b7fff3a3b4ba0551686afa8a0075192492cebd94ea437ab9e15f20e"
+    },
+    "fr": {
+      "sourceHash": "sha256:ed9f4e2aa7c24b0d6d0cdfe9bcc954aad6854763d251b758d9b02ae61210bd51",
+      "contentHash": "sha256:54271b3126840f1a5e6d9cbfefdbfab69d1a4c7a9a58dd6b971d357bb0fad366"
+    },
+    "nl": {
+      "sourceHash": "sha256:ed9f4e2aa7c24b0d6d0cdfe9bcc954aad6854763d251b758d9b02ae61210bd51",
+      "contentHash": "sha256:afe305fcbcd83a4e33a3fc63df7b85fc2112972410cc79ae1ee55c703fe21f86"
+    },
+    "de": {
+      "sourceHash": "sha256:ed9f4e2aa7c24b0d6d0cdfe9bcc954aad6854763d251b758d9b02ae61210bd51",
+      "contentHash": "sha256:1d5d962761e86f7ba71ed139fae4526b1b6367dd9efa26afba2acd2f9f785551"
+    }
+  }
+}

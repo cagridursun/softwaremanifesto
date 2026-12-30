@@ -38,6 +38,23 @@ function check(name: string, condition: unknown, detail = ''): void {
   }
 }
 
+/**
+ * Copies the project's content as it was before any version was opened for signature: the tests open
+ * their own version 1.0, and must not depend on what has been published since.
+ */
+function copyContent(target: string): void {
+  fs.cpSync(path.join(ROOT, 'content'), target, { recursive: true });
+  const versions = path.join(target, 'versions');
+  const opened = fs.readdirSync(versions).filter((id) => {
+    const record = path.join(versions, id, 'version.json');
+    return fs.existsSync(record) && JSON.parse(fs.readFileSync(record, 'utf8')).kind === 'open-for-signature';
+  });
+  for (const id of opened) fs.rmSync(path.join(versions, id), { recursive: true });
+  const changelog = path.join(versions, 'changelog.json');
+  const entries = JSON.parse(fs.readFileSync(changelog, 'utf8')) as { version: string }[];
+  fs.writeFileSync(changelog, JSON.stringify(entries.filter((entry) => !opened.includes(entry.version)), null, 2));
+}
+
 function section(name: string): void {
   console.log(`\n${name}`);
 }
@@ -758,7 +775,7 @@ const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISO
 async function runBackend(): Promise<void> {
   const content = path.join(TMP, 'backend-content');
   const data = path.join(TMP, 'backend-data');
-  fs.cpSync(path.join(ROOT, 'content'), content, { recursive: true });
+  copyContent(content);
   const file = path.join(data, 'preview-trial.sqlite');
   const env = { CONTENT_DIR: content, DATA_DIR: data, TRUSTED_PROXY: 'on' };
   const target = 'principle:privacy';
@@ -1035,7 +1052,7 @@ async function main(): Promise<void> {
   console.log(`Temporary directory: ${TMP}`);
   const part = process.argv[2];
   if (part !== 'backend') {
-    fs.cpSync(path.join(ROOT, 'content'), CONTENT, { recursive: true });
+    copyContent(CONTENT);
     await run();
   }
   if (part !== 'site') await runBackend();

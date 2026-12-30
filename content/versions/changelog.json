@@ -16,5 +16,11 @@
     "version": "1.0-draft",
     "principle": null,
     "digest": "Yayın öncesi dil düzeltmesi: on bir cümle daha açık yazıldı. İlkelerin ve taleplerin anlamı değişmedi."
+  },
+  {
+    "date": "2026-12-30",
+    "version": "1.0",
+    "principle": null,
+    "digest": "İlk sürüm imzaya açıldı."
   }
 ]
