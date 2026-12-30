@@ -99,6 +99,14 @@ docker compose run --rm editor comment hide <id> --reason harassment --note "Tar
 docker compose run --rm editor report dismiss <id>
 ```
 
+On Google Cloud, `deploy/gcp/attention.sh` tells the editor by email that something is waiting. Only numbers leave the server. It needs:
+
+1. a service account on the VM with the role `roles/logging.logWriter` and the scope `logging.write`, nothing more
+2. a Cloud Monitoring alert policy on the log `manifesto-attention` with an email notification channel
+3. root's crontab: `5 * * * * /srv/manifesto/deploy/gcp/attention.sh >> /var/log/manifesto-attention.log 2>&1`
+
+New comment reports are sent within the hour. Everything that waits is summed up once a day, at 07 UTC. `attention.sh --test` sends the current numbers at once.
+
 Reasons: `personal-data`, `harassment`, `illegal`, `spam`, `other`. The author sees the reason and the note. A hidden comment is deleted after 60 days, the record of a decision after 180 days.
 
 ## 8. Update, stop, restore
