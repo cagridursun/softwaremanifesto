@@ -79,11 +79,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <a className="button secondary large" href="#signature">
                   {s.home.signManifesto}
                 </a>
-              ) : (
-                <a className="button secondary large" href="#share">
-                  {s.home.share}
-                </a>
-              )}
+              ) : null}
+              <a className="button secondary large" href="#share">
+                {s.home.share}
+              </a>
             </div>
             <RepositoryLink s={s} />
             <p className="small">
