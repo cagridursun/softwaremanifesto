@@ -3,6 +3,7 @@ import '@fontsource-variable/special-gothic/wdth.css';
 import '@fontsource/special-gothic-condensed-one/400.css';
 import '../globals.css';
 import { ParticipationProvider } from '@/components/ParticipationProvider';
+import { BackToTop } from '@/components/BackToTop';
 import { SiteFooter, SiteHeader } from '@/components/SiteChrome';
 import { searchIndexingEnabled, publicSiteUrl } from '@/lib/settings';
 import { resolveLocale, manifestoSummary, pageAlternates, pageState } from '@/lib/view';
@@ -64,6 +65,7 @@ export default async function RootLayout({ children, params }: Props) {
             {children}
           </main>
           <SiteFooter locale={locale} s={s} />
+          <BackToTop />
         </ParticipationProvider>
       </body>
     </html>

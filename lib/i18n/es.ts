@@ -17,6 +17,7 @@ export const es: Dictionary = {
     contact: 'Contacto',
     repository: 'Ver en GitHub',
     newTab: 'se abre en una pestaña nueva',
+    backToTop: 'Volver arriba',
     privacy: 'Privacidad',
     locale: 'Idioma',
     sign: 'Firmar',

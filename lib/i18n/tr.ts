@@ -20,6 +20,7 @@ export const tr = {
     contact: 'İletişim',
     repository: 'GitHub’da gör',
     newTab: 'yeni sekmede açılır',
+    backToTop: 'En başa dön',
     privacy: 'Gizlilik',
     locale: 'Dil',
     sign: 'İmzala',

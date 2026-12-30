@@ -17,6 +17,7 @@ export const nl: Dictionary = {
     contact: 'Contact',
     repository: 'Bekijk op GitHub',
     newTab: 'opent in een nieuw tabblad',
+    backToTop: 'Terug naar boven',
     privacy: 'Privacy',
     locale: 'Taal',
     sign: 'Ondertekenen',

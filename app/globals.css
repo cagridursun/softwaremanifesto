@@ -838,6 +838,29 @@ details[open] > summary::after {
   flex: none;
 }
 
+/* Filled and outlined, so that it stays visible on the page, the cloth and the footer alike. */
+.back-to-top {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 15;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 2px solid var(--ink);
+  background: var(--ground);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 120ms ease-out, color 120ms ease-out;
+}
+
+.back-to-top:hover {
+  background: var(--cloth);
+  color: var(--cloth-ink);
+}
+
 /* ---------- Ranks ---------- */
 
 .ranks {
@@ -1919,6 +1942,7 @@ details[open] > summary::after {
   }
 
   .preview-banner,
+  .back-to-top,
   .site-header .languages,
   .site-nav,
   .site-footer,
