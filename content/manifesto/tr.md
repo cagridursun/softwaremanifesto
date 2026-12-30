@@ -1,20 +1,20 @@
-# Yapay Zekâ Çağında Yazılım Emeği Manifestosu
+# Yapay Zeka Çağında Yazılım Emeği Manifestosu
 
-Yazılımı tasarlayan, geliştiren, test eden, güvenliğini sağlayan ve ayakta tutan insanlarız. Yapay zekânın açtığı imkânlar bizi heyecanlandırıyor; bu değişimin çalışma koşullarımızı nasıl şekillendireceği konusunda da söz sahibi olmak istiyoruz. Aramızda mesleğe yeni başlayanlar, yıllardır bu işi yapanlar, bağımsız çalışanlar, ekip yönetenler ve açık kaynağa katkı verenler var. Tahminlerimiz ve kaygılarımız farklı olabilir; ortak noktamız, işimizi etkileyen kararlarda yer almak.
+Yazılımı tasarlayan, geliştiren, test eden, güvenliğini sağlayan ve ayakta tutan insanlarız. Yapay zekanın açtığı imkanlar bizi heyecanlandırıyor; bu değişimin çalışma koşullarımızı nasıl şekillendireceği konusunda da söz sahibi olmak istiyoruz. Aramızda mesleğe yeni başlayanlar, yıllardır bu işi yapanlar, bağımsız çalışanlar, ekip yönetenler ve açık kaynağa katkı verenler var. Tahminlerimiz ve kaygılarımız farklı olabilir; ortak noktamız, işimizi etkileyen kararlarda yer almak.
 
 Teknolojik ilerlemenin insana saygıyla ve adil çalışma koşullarıyla birlikte yürümesini savunuyoruz. Daha güvenilir yazılımlar üretebilmeli, kazandığımız zamandan biz çalışanlar da yararlanabilmeliyiz. Bu ilkelere katılan her meslektaşımızı metni imzalamaya, ekibiyle konuşmaya ve paylaşmaya çağırıyoruz.
 
 ## 1. Yazılım emeğinin değeri
 
-Yazılımın üretim biçimi değişirken bugüne kadar biriken bilgiyi, deneyimi ve insan emeğini korumamız gerekiyor. Yapay zekânın daha fazla insana yazılım üretme imkânı vermesini önemsiyoruz; yazılım emeğini yok sayan söylemlere ise karşı çıkıyoruz.
+Yazılımın üretim biçimi değişirken bugüne kadar biriken bilgiyi, deneyimi ve insan emeğini korumamız gerekiyor. Yapay zekanın daha fazla insana yazılım üretme imkanı vermesini önemsiyoruz; yazılım emeğini yok sayan söylemlere ise karşı çıkıyoruz.
 
 Şirketler teslim tarihlerini belirlerken test ve güvenlik incelemelerine zaman ayırmalı. Ekipleri kurarken ürünün bakımını kimin üstleneceğini de düşünmeli. Bir sorunu ortaya çıkmadan önleyen veya bir meslektaşının yetişmesine katkı veren insanın emeği de değerlendirmede görünür olmalı.
 
 ## 2. Yazılım mesleğinin geleceği
 
-Yazılım mesleğinin sonunun geldiği iddiasını kabul etmiyoruz. Mesleğin nasıl değiştiğini, yapay zekâ araçlarının gerçek projelerde hangi işleri üstlenebildiğine ve hangi sorumlulukların devam ettiğine bakarak değerlendirmeliyiz.
+Yazılım mesleğinin sonunun geldiği iddiasını kabul etmiyoruz. Mesleğin nasıl değiştiğini, yapay zeka araçlarının gerçek projelerde hangi işleri üstlenebildiğine ve hangi sorumlulukların devam ettiğine bakarak değerlendirmeliyiz.
 
-Bir yapay zekâ demosu, bir fikrin ne kadar çabuk hayata geçirilebildiğini gösterebilir. Ancak sosyal medyada paylaşılan bir videodan ürünün kullanıma hazır olup olmadığını veya uzun vadede nasıl işleyeceğini her zaman anlayamayız. Ürünün hangi aşamada olduğu açıkça söylendiğinde yapılan işi ve mesleğin geleceğini daha doğru değerlendirebiliriz.
+Bir yapay zeka demosu, bir fikrin ne kadar çabuk hayata geçirilebildiğini gösterebilir. Ancak sosyal medyada paylaşılan bir videodan ürünün kullanıma hazır olup olmadığını veya uzun vadede nasıl işleyeceğini her zaman anlayamayız. Ürünün hangi aşamada olduğu açıkça söylendiğinde yapılan işi ve mesleğin geleceğini daha doğru değerlendirebiliriz.
 
 ## 3. Verimlilik hedefleri ve kazanımların paylaşımı
 
@@ -30,7 +30,7 @@ Aynı anda başlatılan her iş, takip edilirken de sonuçları incelenirken de 
 
 ## 5. Adil ve açıklanabilir değerlendirme
 
-Kod satırı sayısı, token tüketimi ve yapay zekâ kullanım sıklığı tek başına katkımızı göstermez. Değerlendirmeler işin niteliğini ve ekibe sağladığımız katkıyı dikkate almalı. Ücret, terfi veya işten çıkarma kararları yalnızca otomatik puanlara dayanmamalı. Ölçütleri bilmeliyiz. Değerlendirmeye itiraz edebilmeli ve yetkili bir kişiden gerekçeli yanıt alabilmeliyiz.
+Kod satırı sayısı, token tüketimi ve yapay zeka kullanım sıklığı tek başına katkımızı göstermez. Değerlendirmeler işin niteliğini ve ekibe sağladığımız katkıyı dikkate almalı. Ücret, terfi veya işten çıkarma kararları yalnızca otomatik puanlara dayanmamalı. Ölçütleri bilmeliyiz. Değerlendirmeye itiraz edebilmeli ve yetkili bir kişiden gerekçeli yanıt alabilmeliyiz.
 
 ## 6. Yeni araçları öğrenmek için zaman ve erişim
 
@@ -38,7 +38,7 @@ Kod satırı sayısı, token tüketimi ve yapay zekâ kullanım sıklığı tek 
 
 ## 7. Yazılım eğitiminin değeri
 
-Bir araç kod yazabiliyor diye yazılım öğrenmenin gereksiz görülmesine itiraz ediyoruz. Yapay zekâ deneme yapmayı ve takıldığımız bir konuyu öğrenmeyi kolaylaştırabilir. Ancak ürettiğimiz yazılımı anlamak, verdiğimiz kararları açıklamak ve bir sorun çıktığında ne yapacağımızı bilmek eğitim ve deneyim gerektirir.
+Bir araç kod yazabiliyor diye yazılım öğrenmenin gereksiz görülmesine itiraz ediyoruz. Yapay zeka deneme yapmayı ve takıldığımız bir konuyu öğrenmeyi kolaylaştırabilir. Ancak ürettiğimiz yazılımı anlamak, verdiğimiz kararları açıklamak ve bir sorun çıktığında ne yapacağımızı bilmek eğitim ve deneyim gerektirir.
 
 İnsan üniversitede, bir kursta, kendi başına veya bir ekibin içinde öğrenebilir; bu yolların her birini değerli görüyoruz. Eğitim kurumlarının, şirketlerin ve meslek topluluklarının bu öğrenme yollarını güçlendirmesini savunuyoruz.
 
@@ -60,13 +60,13 @@ Biz de ürettiğimiz veya onayladığımız çıktıyı anlamayı ve gerekli kon
 
 ## 11. Mahremiyet
 
-Yapay zekâ kullanım kayıtlarının çalışanları sürekli izlemek için kullanılmasına itiraz ediyoruz. Şirketler yalnızca gerekli verileri toplamalı ve neyin kaydedildiğini açıkça bildirmeli. Çalışanlar bu kayıtlara kimin erişebildiğini, kayıtların ne kadar saklandığını ve hangi kararlarda kullanıldığını bilmeli.
+Yapay zeka kullanım kayıtlarının çalışanları sürekli izlemek için kullanılmasına itiraz ediyoruz. Şirketler yalnızca gerekli verileri toplamalı ve neyin kaydedildiğini açıkça bildirmeli. Çalışanlar bu kayıtlara kimin erişebildiğini, kayıtların ne kadar saklandığını ve hangi kararlarda kullanıldığını bilmeli.
 
-Hangi araçların kullanılabileceği ve hassas bilgilerin yapay zekâ araçlarıyla nasıl paylaşılabileceği önceden belirlenmeli ve çalışanlara duyurulmalı.
+Hangi araçların kullanılabileceği ve hassas bilgilerin yapay zeka araçlarıyla nasıl paylaşılabileceği önceden belirlenmeli ve çalışanlara duyurulmalı.
 
 ## 12. Açık kaynak ve topluluk emeği
 
-Yapay zekâ destekli bir katkıyı gönderen kişi, onu doğrulama ve projenin kurallarına uyma sorumluluğunu üstlenir. Bu sorumluluk kodu, hata bildirimlerini ve güvenlik raporlarını da kapsar. Lisanslara ve atıf koşullarına saygı gösterilmeli. Açık kaynaktan yararlanan şirketlerin, kullandıkları projelerin bakımına zaman ve kaynak ayırmasını savunuyoruz.
+Yapay zeka destekli bir katkıyı gönderen kişi, onu doğrulama ve projenin kurallarına uyma sorumluluğunu üstlenir. Bu sorumluluk kodu, hata bildirimlerini ve güvenlik raporlarını da kapsar. Lisanslara ve atıf koşullarına saygı gösterilmeli. Açık kaynaktan yararlanan şirketlerin, kullandıkları projelerin bakımına zaman ve kaynak ayırmasını savunuyoruz.
 
 ## Bireysel imzamız
 
@@ -76,7 +76,7 @@ Bu ilkeleri imzalayarak meslektaşlarımızın emeğine saygı göstermeyi, bilg
 
 Manifestoyu destekleyen şirketlerden aşağıdaki adımları üstlenmelerini ve ilerlemeyi çalışanlarıyla düzenli olarak paylaşmalarını bekliyoruz.
 
-- Çalışanların ve temsilcilerinin katılımıyla yazılı bir yapay zekâ çalışma politikası hazırlamak.
+- Çalışanların ve temsilcilerinin katılımıyla yazılı bir yapay zeka çalışma politikası hazırlamak.
 - Uygulama takvimini ve her adımın sorumlusunu açıklamak.
 - İş yükünü, çalışma saatlerini, yazılım kalitesini ve çalışanların deneyimini düzenli olarak birlikte değerlendirmek.
 - Zarar veren uygulamaları düzeltmek için bir takvim belirlemek ve ciddi risk oluşturan uygulamaları gerekli önlemler alınana kadar durdurmak.

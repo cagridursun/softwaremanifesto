@@ -1,7 +1,7 @@
 {
   "id": "1.0-draft",
   "kind": "draft",
-  "contentHash": "sha256:ed9f4e2aa7c24b0d6d0cdfe9bcc954aad6854763d251b758d9b02ae61210bd51",
+  "contentHash": "sha256:ac0c494b43f1810f3db2f26aaef9fb1cb31c41f63bf5e670d7c583c247783efc",
   "date": "2026-12-30",
   "openedAt": null,
   "closedAt": null,
@@ -98,23 +98,23 @@
   ],
   "translations": {
     "en": {
-      "sourceHash": "sha256:ed9f4e2aa7c24b0d6d0cdfe9bcc954aad6854763d251b758d9b02ae61210bd51",
+      "sourceHash": "sha256:ac0c494b43f1810f3db2f26aaef9fb1cb31c41f63bf5e670d7c583c247783efc",
       "contentHash": "sha256:8cae97a05dffca0b90b9a318004ccf42f029ed786b70d67ab64460655124fef7"
     },
     "es": {
-      "sourceHash": "sha256:ed9f4e2aa7c24b0d6d0cdfe9bcc954aad6854763d251b758d9b02ae61210bd51",
+      "sourceHash": "sha256:ac0c494b43f1810f3db2f26aaef9fb1cb31c41f63bf5e670d7c583c247783efc",
       "contentHash": "sha256:26d518851b7fff3a3b4ba0551686afa8a0075192492cebd94ea437ab9e15f20e"
     },
     "fr": {
-      "sourceHash": "sha256:ed9f4e2aa7c24b0d6d0cdfe9bcc954aad6854763d251b758d9b02ae61210bd51",
+      "sourceHash": "sha256:ac0c494b43f1810f3db2f26aaef9fb1cb31c41f63bf5e670d7c583c247783efc",
       "contentHash": "sha256:54271b3126840f1a5e6d9cbfefdbfab69d1a4c7a9a58dd6b971d357bb0fad366"
     },
     "nl": {
-      "sourceHash": "sha256:ed9f4e2aa7c24b0d6d0cdfe9bcc954aad6854763d251b758d9b02ae61210bd51",
+      "sourceHash": "sha256:ac0c494b43f1810f3db2f26aaef9fb1cb31c41f63bf5e670d7c583c247783efc",
       "contentHash": "sha256:afe305fcbcd83a4e33a3fc63df7b85fc2112972410cc79ae1ee55c703fe21f86"
     },
     "de": {
-      "sourceHash": "sha256:ed9f4e2aa7c24b0d6d0cdfe9bcc954aad6854763d251b758d9b02ae61210bd51",
+      "sourceHash": "sha256:ac0c494b43f1810f3db2f26aaef9fb1cb31c41f63bf5e670d7c583c247783efc",
       "contentHash": "sha256:1d5d962761e86f7ba71ed139fae4526b1b6367dd9efa26afba2acd2f9f785551"
     }
   }

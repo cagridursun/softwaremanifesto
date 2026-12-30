@@ -536,7 +536,7 @@ async function run(): Promise<void> {
   section('14. Text revision and a new version');
   {
     const mdPath = path.join(CONTENT, 'manifesto', 'tr.md');
-    const oldSentence = 'Hangi araçların kullanılabileceği ve hassas bilgilerin yapay zekâ araçlarıyla nasıl paylaşılabileceği önceden belirlenmeli ve çalışanlara duyurulmalı.';
+    const oldSentence = 'Hangi araçların kullanılabileceği ve hassas bilgilerin yapay zeka araçlarıyla nasıl paylaşılabileceği önceden belirlenmeli ve çalışanlara duyurulmalı.';
     const newSentence = `${oldSentence} Uzaktan çalışmada kullanılan araçların giderleri de bu kapsamda ele alınmalı.`;
     const md = fs.readFileSync(mdPath, 'utf8');
     fs.writeFileSync(mdPath, md.replace(oldSentence, newSentence));

@@ -288,7 +288,7 @@ async function run(): Promise<void> {
           `principle:${first.id}`,
           [
             { text: 'Bu ilke tam olarak yıllardır yaşadığımız şeyi adlandırıyor: kodu araç da yazsa, ortaya çıkan işin sorumluluğu ve değeri insanda kalıyor.', minutesAgo: 60 * 26 },
-            { text: 'Ekibimizde yapay zekâ ile hızlanan işin “artık daha az emek” demek olduğu varsayılıyor. Değerin ölçüsü satır sayısı değil, alınan kararlar.', minutesAgo: 60 * 20 },
+            { text: 'Ekibimizde yapay zeka ile hızlanan işin “artık daha az emek” demek olduğu varsayılıyor. Değerin ölçüsü satır sayısı değil, alınan kararlar.', minutesAgo: 60 * 20 },
             { text: 'Katılıyorum, ama “değer” kısmı somutlaşmalı: kim neye karar verdi, kim hata yaptığında sorumluluk aldı, bunlar görünür olmalı.', minutesAgo: 60 * 9 },
             { text: 'Junior olarak benim için en önemli cümle bu. Araçla yazdığım kodu anlamam ve savunabilmem gerektiğini söylemek bana yön veriyor.', minutesAgo: 60 * 3 },
             { text: 'Bence ilk cümle biraz soyut kalıyor. Bir örnek ya da kısa bir günlük hayat senaryosu eklense daha çok kişiye ulaşır.', minutesAgo: 12 },

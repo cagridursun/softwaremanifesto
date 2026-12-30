@@ -5,7 +5,7 @@
 People who design, build, test and maintain software ask for a say in the decisions that are made
 while AI changes their work. This repository holds the text, its translations and the website.
 
-**Türkçe:** Yazılımı tasarlayan, geliştiren, test eden ve ayakta tutan insanların, yapay zekâ
+**Türkçe:** Yazılımı tasarlayan, geliştiren, test eden ve ayakta tutan insanların, yapay zeka
 işimizi değiştirirken alınan kararlarda söz hakkı istediği ortak metin. Soru, görüş ve önerilerini
 [Discussions](https://github.com/cagridursun/softwaremanifesto/discussions) sayfasına Türkçe yazabilirsin.
 
@@ -29,7 +29,7 @@ Gothic, is installed from npm under the SIL Open Font License.
 # The website
 
 Website of the *Software Labour Manifesto for the Age of Artificial Intelligence* (Turkish original:
-“Yapay Zekâ Çağında Yazılım Emeği Manifestosu”). Visitors read the 12 principles, comment on
+“Yapay Zeka Çağında Yazılım Emeği Manifestosu”). Visitors read the 12 principles, comment on
 them, suggest changes, sign a version that is open for signature, share the manifesto or a single
 principle, and follow related news and research.
 

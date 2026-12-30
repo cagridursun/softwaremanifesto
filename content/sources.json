@@ -16,13 +16,13 @@
     "https://www.microsoft.com/en-us/research/publication/the-effects-of-generative-ai-on-high-skilled-work-evidence-from-three-field-experiments-with-software-developers/": {
       "kind": "research",
       "topic": "Verimlilik sonuçları bağlama bağlı",
-      "note": "Microsoft, Accenture ve adı açıklanmayan bir şirkette toplam 4.867 geliştiriciyi kapsayan üç saha deneyinin birleştirilmiş analizi; yapay zekâ aracına erişim verilen grupta tamamlanan görev sayısında artış buluyor.",
+      "note": "Microsoft, Accenture ve adı açıklanmayan bir şirkette toplam 4.867 geliştiriciyi kapsayan üç saha deneyinin birleştirilmiş analizi; yapay zeka aracına erişim verilen grupta tamamlanan görev sayısında artış buluyor.",
       "limit": "Kod tamamlama asistanına erişimin etkisini ölçüyor; farklı görev ve ortamlara doğrudan genellenemez."
     },
     "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/": {
       "kind": "research",
       "topic": "Verimlilik sonuçları bağlama bağlı",
-      "note": "2025 başındaki araçlarla 16 deneyimli açık kaynak geliştiricisi ve 246 görev üzerinde yapılan rastgele kontrollü deneyde, yapay zekâ kullanımına izin verilen görevlerin tamamlanma süresi uzadı.",
+      "note": "2025 başındaki araçlarla 16 deneyimli açık kaynak geliştiricisi ve 246 görev üzerinde yapılan rastgele kontrollü deneyde, yapay zeka kullanımına izin verilen görevlerin tamamlanma süresi uzadı.",
       "limit": "Küçük ve deneyimli bir grubu, o dönemin araçlarını ölçüyor; METR sonuçların güncelliğini yitirdiğini kendisi de belirtiyor."
     },
     "https://metr.org/blog/2026-02-24-uplift-update/": {
@@ -34,7 +34,7 @@
     "https://www.anthropic.com/research/AI-assistance-coding-skills": {
       "kind": "research",
       "topic": "Öğrenme ve mesleki gelişim",
-      "note": "Çoğu başlangıç düzeyindeki 52 yazılım geliştiricisiyle yapılan kontrollü çalışma; yeni bir Python kütüphanesi öğrenilirken yapay zekâ erişimi verilen grupta hemen sonraki kavrama sınavında daha düşük başarı buluyor.",
+      "note": "Çoğu başlangıç düzeyindeki 52 yazılım geliştiricisiyle yapılan kontrollü çalışma; yeni bir Python kütüphanesi öğrenilirken yapay zeka erişimi verilen grupta hemen sonraki kavrama sınavında daha düşük başarı buluyor.",
       "limit": "Kullanım biçimlerine ilişkin alt grup gözlemleri nedensellik kanıtlamıyor; çalışma uzun vadeli beceri kaybını göstermiyor."
     },
     "https://www.ilo.org/publications/generative-ai-and-jobs-2025-update": {
@@ -47,12 +47,12 @@
       "kind": "field-report",
       "topic": "Açık kaynakta doğrulama yükü",
       "note": "curl’ün kurucusu Daniel Stenberg, doğrulanmamış ve düşük nitelikli güvenlik bildirimlerinin ekip üzerindeki zaman ve yıpranma maliyetini kendi projesinin deneyimi üzerinden anlatıyor.",
-      "limit": "Tek bir projenin deneyimidir; yapay zekâ destekli katkıların tümünün niteliksiz olduğu anlamına gelmez. Yazarın Ekim 2026 tarihli güncel değerlendirmesi gündem seçkisinde yer alıyor."
+      "limit": "Tek bir projenin deneyimidir; yapay zeka destekli katkıların tümünün niteliksiz olduğu anlamına gelmez. Yazarın Ekim 2026 tarihli güncel değerlendirmesi gündem seçkisinde yer alıyor."
     },
     "https://dora.dev/research/2025/dora-report/": {
       "kind": "research",
       "topic": "Araçlarla birlikte çalışma düzenini iyileştirmek",
-      "note": "DORA 2025 raporu, yapay zekânın kuruluşların mevcut güçlü ve zayıf yönlerini büyüttüğünü, yatırım getirisinin çalışma sisteminin iyileştirilmesiyle yakından ilişkili olduğunu vurguluyor.",
+      "note": "DORA 2025 raporu, yapay zekanın kuruluşların mevcut güçlü ve zayıf yönlerini büyüttüğünü, yatırım getirisinin çalışma sisteminin iyileştirilmesiyle yakından ilişkili olduğunu vurguluyor.",
       "limit": "Bir sektör raporudur; Google Cloud bünyesindeki DORA programı tarafından yayımlanır."
     }
   }
