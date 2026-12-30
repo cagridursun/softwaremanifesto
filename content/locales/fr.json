@@ -1,0 +1,115 @@
+{
+  "news": {
+    "kinds": {
+      "news": "Actualité",
+      "research": "Recherche",
+      "analysis": "Analyse",
+      "field-report": "Retour de terrain",
+      "institutional-view": "Position institutionnelle"
+    },
+    "topics": {
+      "workforce": "Emploi",
+      "education": "Formation",
+      "productivity": "Productivité",
+      "software-quality": "Qualité logicielle",
+      "open-source": "Open source",
+      "developer-experience": "Expérience des développeurs"
+    },
+    "records": {
+      "stenberg-report-volume-2026-10": {
+        "title": "Signalements de sécurité assistés par IA chez curl : le problème est désormais le volume",
+        "digest": "Le fondateur de curl écrit que, depuis le printemps 2026, les signalements de sécurité préparés avec l’aide de l’IA sont le plus souvent exacts, mais plus longs que nécessaire, et que les ignorer laisserait les utilisateurs sans protection. Il précise que la vraie difficulté est le volume des centaines de signalements reçus ces derniers mois ; il ajoute que les signalements de mauvaise qualité, aux contenus inventés, ont presque cessé depuis le printemps.",
+        "limit": "Il s’agit de l’expérience personnelle du mainteneur d’un seul projet ; le billet ne présente pas de taux mesuré."
+      },
+      "msr-what-ai-unlocked-2026-10": {
+        "title": "Quelles portes l’IA a-t-elle ouvertes aux développeurs ?",
+        "digest": "Dans une enquête menée auprès de 331 développeurs de Microsoft, 45 % des réponses décrivent un travail habituel accompli plus vite, 36,9 % un travail auparavant hors de portée et 12,4 % un travail nouveau consistant à piloter des agents d’IA. Les auteurs attirent l’attention sur la différence entre renforcer son jugement et le perdre.",
+        "limit": "Il s’agit d’une prépublication (arXiv) fondée sur des déclarations recueillies dans une seule entreprise ; la source n’indique que le mois."
+      },
+      "reuters-india-skills-2026-05": {
+        "title": "Les compétences attendues évoluent dans les pôles technologiques indiens",
+        "digest": "Lors d’un événement organisé par Reuters à Bangalore, le responsable des opérations numériques de Kimberly-Clark en Inde a déclaré que, dans ces centres, le codage seul ne suffit pas et que les entreprises accordent aussi du poids à la connaissance du métier et du produit.",
+        "limit": "Il s’agit de l’observation d’un dirigeant d’entreprise ; elle ne constitue pas une mesure portant sur l’ensemble du secteur."
+      },
+      "reuters-sthree-software-hiring-2026-03": {
+        "title": "SThree : la demande de profils en développement logiciel ralentit",
+        "digest": "SThree, cabinet de recrutement spécialisé dans la technologie et l’ingénierie, a annoncé une baisse de 8 % de ses honoraires nets sur la période décembre-février, et de 14 % dans la technologie, son premier secteur. Son directeur général a indiqué que la demande de profils en développement logiciel a ralenti, tandis que celle de certains postes informatiques a augmenté ; l’article rattache ce tableau à la prudence suscitée par l’IA.",
+        "limit": "Repose sur les résultats trimestriels d’une seule entreprise et sur l’appréciation de son dirigeant ; ce n’est pas une mesure de l’ensemble du marché du travail."
+      },
+      "dora-balancing-ai-tensions-2026-03": {
+        "title": "De l’adoption de l’IA à un usage efficace dans le développement logiciel : équilibrer les tensions",
+        "digest": "Les auteurs de DORA rapportent que l’IA accélère la production de code, mais qu’une part importante du temps gagné est consacrée à vérifier le résultat. Ils examinent les tensions entre vitesse et vérification, l’acquisition d’expertise et le passage du prototype à la production, et recommandent de mesurer l’impact plutôt que la quantité produite.",
+        "limit": "Repose sur l’analyse thématique de 1 110 réponses ouvertes données par des ingénieurs logiciels de Google au troisième trimestre 2025 ; il s’agit de déclarations issues d’une seule entreprise."
+      },
+      "anthropic-coding-skills-2026-01": {
+        "title": "Comment l’assistance de l’IA influe-t-elle sur la formation des compétences en programmation ?",
+        "digest": "Dans un essai contrôlé randomisé mené auprès de 52 ingénieurs logiciels, pour la plupart en début de carrière, le groupe qui a appris une nouvelle bibliothèque Python avec l’aide de l’IA a obtenu de moins bons résultats au test de compréhension passé juste après (environ 50 % contre 67 %). L’écart de temps de réalisation de la tâche n’était pas statistiquement significatif.",
+        "limit": "L’échantillon est réduit et la mesure a été faite juste après la tâche ; elle ne démontre pas une perte de compétences à long terme."
+      }
+    }
+  },
+  "sources": {
+    "kinds": {
+      "research": "Résultat de recherche",
+      "news": "Actualité",
+      "field-report": "Retour de terrain",
+      "institutional-view": "Position institutionnelle"
+    },
+    "notes": {
+      "https://www.universityofcalifornia.edu/news/ai-promised-free-workers-time-uc-berkeley-haas-researchers-found-opposite": {
+        "topic": "Intensité du travail et suivi de tâches parallèles",
+        "note": "Étude ethnographique de huit mois menée par des chercheurs de UC Berkeley Haas dans une seule entreprise technologique d’environ 200 salariés ; elle rapporte un élargissement du périmètre des tâches, une érosion des limites du repos et une hausse du suivi de tâches simultanées.",
+        "limit": "Les résultats ne prouvent pas un effet causal à l’échelle du secteur ; une partie de la hausse s’est produite à l’initiative des travailleurs eux-mêmes."
+      },
+      "https://www.microsoft.com/en-us/research/publication/the-effects-of-generative-ai-on-high-skilled-work-evidence-from-three-field-experiments-with-software-developers/": {
+        "topic": "Les résultats en matière de productivité dépendent du contexte",
+        "note": "Analyse groupée de trois expériences de terrain portant au total sur 4 867 développeurs chez Microsoft, Accenture et une entreprise non nommée ; elle constate une hausse du nombre de tâches accomplies dans le groupe ayant accès à un outil d’IA.",
+        "limit": "Elle mesure l’effet de l’accès à un assistant de complétion de code ; elle ne peut pas être généralisée directement à d’autres tâches et à d’autres environnements."
+      },
+      "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/": {
+        "topic": "Les résultats en matière de productivité dépendent du contexte",
+        "note": "Dans un essai contrôlé randomisé réalisé avec les outils du début 2025, auprès de 16 développeurs open source expérimentés et sur 246 tâches, les tâches pour lesquelles l’IA était autorisée ont pris plus de temps.",
+        "limit": "Elle porte sur un petit groupe expérimenté et sur les outils de l’époque ; METR indique lui-même que ces résultats sont dépassés."
+      },
+      "https://metr.org/blog/2026-02-24-uplift-update/": {
+        "topic": "Les résultats en matière de productivité dépendent du contexte",
+        "note": "METR explique que, en raison de problèmes de sélection et de mesure, sa nouvelle étude ne donne pas de réponse fiable sur l’ampleur des gains actuels et qu’il modifie le protocole de l’expérience ; il indique qu’une accélération plus forte est probable.",
+        "limit": "Il s’agit d’une mise à jour méthodologique ; les nouvelles estimations calculées à partir des données de fin 2025 ont de larges intervalles de confiance, et METR ne les considère que comme une très faible preuve de l’ampleur du gain."
+      },
+      "https://www.anthropic.com/research/AI-assistance-coding-skills": {
+        "topic": "Apprentissage et développement professionnel",
+        "note": "Étude contrôlée menée auprès de 52 développeurs, pour la plupart débutants ; elle constate de moins bons résultats au test de compréhension passé juste après dans le groupe ayant eu accès à l’IA pendant l’apprentissage d’une nouvelle bibliothèque Python.",
+        "limit": "Les observations par sous-groupes sur les modes d’utilisation ne prouvent pas un lien de causalité ; l’étude ne démontre pas une perte de compétences à long terme."
+      },
+      "https://www.ilo.org/publications/generative-ai-and-jobs-2025-update": {
+        "topic": "Emploi et participation des travailleurs",
+        "note": "L’évaluation 2025 de l’OIT n’assimile pas l’exposition à l’automatisation à une perte d’emploi ; elle souligne que, pour la plupart des emplois, l’enjeu est la transformation et que le processus doit être conduit par le dialogue social.",
+        "limit": "Ce n’est pas la garantie qu’il n’y aura pas de pertes d’emploi pour les travailleurs du logiciel."
+      },
+      "https://daniel.haxx.se/blog/2025/07/14/death-by-a-thousand-slops/": {
+        "topic": "La charge de vérification dans l’open source",
+        "note": "Daniel Stenberg, fondateur de curl, décrit à partir de l’expérience de son propre projet le coût, en temps et en usure pour l’équipe, des signalements de sécurité non vérifiés et de faible qualité.",
+        "limit": "Il s’agit de l’expérience d’un seul projet ; cela ne signifie pas que toutes les contributions assistées par IA sont de mauvaise qualité. L’appréciation actualisée de l’auteur, datée d’octobre 2026, figure dans la sélection d’actualités."
+      },
+      "https://dora.dev/research/2025/dora-report/": {
+        "topic": "Améliorer l’organisation du travail en même temps que les outils",
+        "note": "Le rapport DORA 2025 souligne que l’IA amplifie les forces et les faiblesses existantes des organisations, et que le retour sur investissement est étroitement lié à l’amélioration du système de travail.",
+        "limit": "Il s’agit d’un rapport sectoriel ; il est publié par le programme DORA de Google Cloud."
+      }
+    }
+  },
+  "changelog": {
+    "0.1-draft": [
+      "Le premier projet, composé de douze principes, du texte de la signature individuelle et des engagements des entreprises, a été ouvert aux commentaires."
+    ],
+    "0.2-draft": [
+      "L’ouverture et plusieurs principes ont été reformulés pour que chacun se comprenne seul lorsqu’il est partagé ; des appels à agir ont été ajoutés à l’introduction et à l’engagement ; deux engagements d’entreprise ont été ajoutés ; le droit de se déconnecter et le droit de s’organiser sont énoncés plus clairement."
+    ],
+    "1.0-draft": [
+      "Relecture de la langue avant publication : onze phrases ont été rendues plus claires. Le sens des principes et des revendications n’a pas changé."
+    ],
+    "1.0": [
+      "La première version a été ouverte à la signature."
+    ]
+  }
+}

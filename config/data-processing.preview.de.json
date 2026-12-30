@@ -1,0 +1,87 @@
+{
+  "dataController": {
+    "name": "Beispiel-Verantwortlicher (synthetisch)",
+    "address": "Beispielviertel, Teststraße 0, Beispielstadt (synthetische Anschrift)",
+    "contactChannel": "basvuru@ornek.invalid (synthetisch; im Echtbetrieb wird hier die echte Kontaktadresse für Anfragen eingetragen)",
+    "representative": "Nicht benannt (im Echtbetrieb prüft dies der Verantwortliche)"
+  },
+  "collectionMethod": "Die Einträge werden ausschließlich über die Beteiligungsschaltflächen und Formulare der Website, durch eine eigene Handlung der Besucherin oder des Besuchers und auf elektronischem Weg erhoben.",
+  "purposes": {
+    "signature": {
+      "name": "Unterschrift",
+      "description": "Wir speichern deine Unterschrift zusammen mit der Version, die du gelesen hast, damit du sie zurückziehen kannst und wir die Gesamtzahl der Unterschriften anzeigen können.",
+      "basisDescription": "Art. 5 Abs. 1 und Art. 6 Abs. 3 lit. a KVKK; Art. 6 Abs. 1 lit. a und Art. 9 Abs. 2 lit. a DSGVO.",
+      "dataCategories": [
+        "Zufällige Browser-Kennung",
+        "Unterzeichnete Version und Inhalts-Hash",
+        "Sprache des unterzeichneten Textes",
+        "Zeitpunkt des Vorgangs",
+        "Version der angezeigten Datenschutzhinweise und des angezeigten Einwilligungstextes"
+      ],
+      "specialCategoryAssessment": "Dieser Eintrag kann Rückschlüsse auf deine politischen, weltanschaulichen oder gewerkschaftlichen Ansichten zum Arbeitsleben zulassen. Deshalb schützen wir ihn wie besondere Kategorien personenbezogener Daten und verarbeiten ihn nur mit deiner ausdrücklichen Einwilligung.",
+      "consentText": "Ich willige ausdrücklich ein, dass meine Unterschrift als Eintrag, der meine Ansichten zum Arbeitsleben offenlegen kann, unter einer zufälligen, an diesen Browser gebundenen Kennung gespeichert und zur Gesamtzahl der Unterschriften gezählt wird."
+    },
+    "reaction": {
+      "name": "Unterstützung des Entwurfs",
+      "description": "Wir speichern deine Unterstützung des Entwurfs, damit du sie zurücknehmen kannst und wir die Gesamtzahl der Unterstützungen anzeigen können.",
+      "basisDescription": "Art. 5 Abs. 1 und Art. 6 Abs. 3 lit. a KVKK; Art. 6 Abs. 1 lit. a und Art. 9 Abs. 2 lit. a DSGVO.",
+      "dataCategories": [
+        "Zufällige Browser-Kennung",
+        "Unterstützter Grundsatz oder Entwurf",
+        "Zeitpunkt des Vorgangs",
+        "Version der angezeigten Datenschutzhinweise und des angezeigten Einwilligungstextes"
+      ],
+      "specialCategoryAssessment": "Dieser Eintrag kann Rückschlüsse auf deine politischen, weltanschaulichen oder gewerkschaftlichen Ansichten zum Arbeitsleben zulassen. Deshalb schützen wir ihn wie besondere Kategorien personenbezogener Daten und verarbeiten ihn nur mit deiner ausdrücklichen Einwilligung.",
+      "consentText": "Ich willige ausdrücklich ein, dass meine Unterstützung des Entwurfs als Eintrag, der meine Ansichten offenlegen kann, unter einer zufälligen, an diesen Browser gebundenen Kennung gespeichert und zur Gesamtzahl der Unterstützungen gezählt wird."
+    },
+    "suggestion": {
+      "name": "Vorschlag und Rückmeldung",
+      "description": "Wir leiten deinen Vorschlag oder deine Rückmeldung an die Redaktion weiter, zeigen dir die begründete Antwort und entwickeln damit das Manifest weiter.",
+      "basisDescription": "Art. 5 Abs. 1 und Art. 6 Abs. 3 lit. a KVKK; Art. 6 Abs. 1 lit. a und Art. 9 Abs. 2 lit. a DSGVO.",
+      "dataCategories": [
+        "Zufällige Browser-Kennung",
+        "Titel, Text und Begründung des Vorschlags (Freitext)",
+        "Betroffener Grundsatz und gelesene Version",
+        "Verwendete Sprache",
+        "Redaktioneller Status und Begründung",
+        "Zeitpunkt des Vorgangs",
+        "Version der angezeigten Datenschutzhinweise und des angezeigten Einwilligungstextes"
+      ],
+      "specialCategoryAssessment": "Dein Text kann deine Ansichten, deine Gesundheit oder deine Gewerkschaftszugehörigkeit offenlegen. Wir bitten dich, solche Angaben wegzulassen; schreibst du sie trotzdem, verarbeiten wir den Text nur mit deiner ausdrücklichen Einwilligung.",
+      "consentText": "Ich willige ausdrücklich ein, dass mein Vorschlag oder meine Rückmeldung, auch wenn darin Angaben stehen, die meine Ansichten offenlegen, unter einer zufälligen, an diesen Browser gebundenen Kennung gespeichert wird, damit die Redaktion den Text prüfen, mir eine begründete Antwort geben und das Manifest weiterentwickeln kann."
+    },
+    "comment": {
+      "name": "Öffentlicher Kommentar",
+      "description": "Wir veröffentlichen deinen Kommentar ohne deinen Namen und für alle sichtbar unter dem Grundsatz und sorgen dafür, dass du ihn löschen kannst.",
+      "basisDescription": "Art. 5 Abs. 1 und Art. 6 Abs. 3 lit. a KVKK; Art. 6 Abs. 1 lit. a und Art. 9 Abs. 2 lit. a DSGVO.",
+      "dataCategories": [
+        "Zufällige Browser-Kennung",
+        "Kommentartext (Freitext, öffentlich)",
+        "Kommentierter Grundsatz",
+        "Zeitpunkt des Vorgangs und Sprache der Oberfläche",
+        "Version der angezeigten Datenschutzhinweise und des angezeigten Einwilligungstextes"
+      ],
+      "specialCategoryAssessment": "Dein Text kann deine Ansichten, deine Gesundheit oder deine Gewerkschaftszugehörigkeit offenlegen. Wir bitten dich, solche Angaben wegzulassen; schreibst du sie trotzdem, verarbeiten wir den Text nur mit deiner ausdrücklichen Einwilligung.",
+      "consentText": "Ich willige ausdrücklich ein, dass mein Kommentar, auch wenn er Angaben enthält, die meine Ansichten offenlegen, ohne meinen Namen und für alle sichtbar veröffentlicht und unter einer zufälligen, an diesen Browser gebundenen Kennung gespeichert wird, damit ich ihn löschen kann."
+    }
+  },
+  "securityLog": {
+    "description": "Um Missbrauch zu verhindern, wird aus der IP-Adresse ein Hash gebildet, der nicht zurückgerechnet werden soll; er wird nur im Arbeitsspeicher und höchstens eine Stunde gehalten. In die Datenbank werden nur Art und Zeitpunkt des Ereignisses geschrieben. Rechtsgrundlage: berechtigtes Interesse (Art. 5 Abs. 2 lit. f KVKK, Art. 6 Abs. 1 lit. f DSGVO)."
+  },
+  "backup": {
+    "description": "In der lokalen Vorschau werden keine automatischen Sicherungen erstellt. Im Echtbetrieb legt der Verantwortliche das Sicherungskonzept und die Speicherdauer der Sicherungen fest."
+  },
+  "recipients": [
+    "Ausschließlich die Redaktion des Manifests (in der lokalen Vorschau die Person, die diesen Computer nutzt)"
+  ],
+  "hosting": {
+    "provider": "Lokaler Computer (Vorschau)",
+    "countries": [
+      "Lokale Vorschau: Die Daten verlassen diesen Computer nicht"
+    ],
+    "accessCountries": [
+      "Lokale Vorschau: kein Fernzugriff"
+    ],
+    "crossBorderTransfer": "In der lokalen Vorschau findet keine Übermittlung statt. Im Echtbetrieb werden Hosting-, Sicherungs-, Protokoll- und Supportdienste sowie deren Unterauftragsverarbeiter gesondert nach Kapitel V DSGVO und Art. 9 KVKK geprüft."
+  }
+}

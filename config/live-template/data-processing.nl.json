@@ -1,0 +1,87 @@
+{
+  "dataController": {
+    "name": "FILL_IN",
+    "address": "FILL_IN",
+    "contactChannel": "FILL_IN",
+    "representative": "FILL_IN"
+  },
+  "collectionMethod": "De registraties worden uitsluitend via de deelnameknoppen en formulieren op de site, door een handeling van de bezoeker zelf en langs elektronische weg verzameld.",
+  "purposes": {
+    "signature": {
+      "name": "Ondertekening",
+      "description": "Je ondertekening opslaan bij de versie die je hebt gelezen, zorgen dat je die kunt intrekken en het totale aantal ondertekeningen tonen.",
+      "basisDescription": "Artikel 5 lid 1 en artikel 6 lid 3 onder a KVKK; artikel 6 lid 1 onder a en artikel 9 lid 2 onder a AVG.",
+      "dataCategories": [
+        "Willekeurige browser-ID",
+        "Ondertekende versie en inhoudshash",
+        "Taal van de ondertekende tekst",
+        "Tijdstip van de handeling",
+        "Versie van de getoonde privacyverklaring en toestemmingstekst"
+      ],
+      "specialCategoryAssessment": "Deze gegevens kunnen iets zeggen over je politieke, levensbeschouwelijke of vakbondsgerelateerde opvattingen over werk. Daarom beschermen we ze als bijzondere persoonsgegevens en verwerken we ze alleen met je uitdrukkelijke toestemming.",
+      "consentText": "Ik geef uitdrukkelijke toestemming om mijn ondertekening, die mijn opvattingen over werk kan onthullen, te bewaren onder een willekeurige ID die aan deze browser is gekoppeld en mee te tellen in het totale aantal ondertekeningen."
+    },
+    "reaction": {
+      "name": "Steun voor het concept",
+      "description": "Je steun voor het concept opslaan, zorgen dat je die kunt intrekken en het totale aantal steunbetuigingen tonen.",
+      "basisDescription": "Artikel 5 lid 1 en artikel 6 lid 3 onder a KVKK; artikel 6 lid 1 onder a en artikel 9 lid 2 onder a AVG.",
+      "dataCategories": [
+        "Willekeurige browser-ID",
+        "Gesteund principe of concept",
+        "Tijdstip van de handeling",
+        "Versie van de getoonde privacyverklaring en toestemmingstekst"
+      ],
+      "specialCategoryAssessment": "Deze gegevens kunnen iets zeggen over je politieke, levensbeschouwelijke of vakbondsgerelateerde opvattingen over werk. Daarom beschermen we ze als bijzondere persoonsgegevens en verwerken we ze alleen met je uitdrukkelijke toestemming.",
+      "consentText": "Ik geef uitdrukkelijke toestemming om mijn steun voor het concept, die mijn opvattingen kan onthullen, te bewaren onder een willekeurige ID die aan deze browser is gekoppeld en mee te tellen in het totale aantal steunbetuigingen."
+    },
+    "suggestion": {
+      "name": "Voorstel en feedback",
+      "description": "Je voorstel of feedback aan de redacteur doorgeven, jou het gemotiveerde antwoord tonen en het manifest verbeteren.",
+      "basisDescription": "Artikel 5 lid 1 en artikel 6 lid 3 onder a KVKK; artikel 6 lid 1 onder a en artikel 9 lid 2 onder a AVG.",
+      "dataCategories": [
+        "Willekeurige browser-ID",
+        "Titel, tekst en toelichting van het voorstel (vrije tekst)",
+        "Betrokken principe en gelezen versie",
+        "Gebruikte taal",
+        "Redactionele status en motivering",
+        "Tijdstip van de handeling",
+        "Versie van de getoonde privacyverklaring en toestemmingstekst"
+      ],
+      "specialCategoryAssessment": "Wat je schrijft, kan iets onthullen over je opvattingen, je gezondheid of je lidmaatschap van een vakbond. We vragen je zulke informatie niet te vermelden; doe je dat toch, dan verwerken we de tekst alleen met je uitdrukkelijke toestemming.",
+      "consentText": "Ik geef uitdrukkelijke toestemming om mijn voorstel of feedback, ook als daar informatie in staat die mijn opvattingen onthult, te bewaren onder een willekeurige ID die aan deze browser is gekoppeld, zodat de redacteur het kan beoordelen, ik een gemotiveerd antwoord krijg en het manifest kan worden verbeterd."
+    },
+    "comment": {
+      "name": "Openbare reactie",
+      "description": "Je reactie openbaar en zonder je naam onder het principe plaatsen en zorgen dat je die kunt verwijderen.",
+      "basisDescription": "Artikel 5 lid 1 en artikel 6 lid 3 onder a KVKK; artikel 6 lid 1 onder a en artikel 9 lid 2 onder a AVG.",
+      "dataCategories": [
+        "Willekeurige browser-ID",
+        "Tekst van de reactie (vrije tekst, openbaar)",
+        "Principe waarop is gereageerd",
+        "Tijdstip van de handeling en interfacetaal",
+        "Versie van de getoonde privacyverklaring en toestemmingstekst"
+      ],
+      "specialCategoryAssessment": "Wat je schrijft, kan iets onthullen over je opvattingen, je gezondheid of je lidmaatschap van een vakbond. We vragen je zulke informatie niet te vermelden; doe je dat toch, dan verwerken we de tekst alleen met je uitdrukkelijke toestemming.",
+      "consentText": "Ik geef uitdrukkelijke toestemming om mijn reactie, ook als die informatie bevat die mijn opvattingen onthult, openbaar en zonder mijn naam te publiceren en te bewaren onder een willekeurige ID die aan deze browser is gekoppeld, zodat ik die kan verwijderen."
+    }
+  },
+  "securityLog": {
+    "description": "Om misbruik te voorkomen maken we van het IP-adres een hash die niet bedoeld is om te worden herleid; die hash staat alleen in het werkgeheugen en hoogstens een uur. In de database leggen we alleen het soort gebeurtenis en het tijdstip vast. Rechtsgrond: gerechtvaardigd belang (artikel 5 lid 2 onder f KVKK, artikel 6 lid 1 onder f AVG). De hostingdienst bewaart daarnaast FILL_IN dagen toegangslogs met het IP-adres, het tijdstip van toegang en de opgevraagde pagina."
+  },
+  "backup": {
+    "description": "FILL_IN"
+  },
+  "recipients": [
+    "FILL_IN"
+  ],
+  "hosting": {
+    "provider": "FILL_IN",
+    "countries": [
+      "FILL_IN"
+    ],
+    "accessCountries": [
+      "FILL_IN"
+    ],
+    "crossBorderTransfer": "FILL_IN"
+  }
+}

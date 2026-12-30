@@ -1,0 +1,59 @@
+{
+  "description": "Manifesto metnindeki kaynak listesinin editoryal notları. Bağlantılar content/manifesto/tr.md dosyasından okunur; buradaki notlar bağlantı adresiyle eşleştirilir.",
+  "kinds": {
+    "research": "Araştırma sonucu",
+    "news": "Haber",
+    "field-report": "Saha deneyimi",
+    "institutional-view": "Kurum görüşü"
+  },
+  "notes": {
+    "https://www.universityofcalifornia.edu/news/ai-promised-free-workers-time-uc-berkeley-haas-researchers-found-opposite": {
+      "kind": "research",
+      "topic": "İş yoğunluğu ve paralel iş takibi",
+      "note": "UC Berkeley Haas araştırmacılarının yaklaşık 200 çalışanlı tek bir teknoloji şirketinde yürüttüğü sekiz aylık etnografik çalışma; görev kapsamının genişlediğini, dinlenme sınırlarının aşındığını ve eşzamanlı iş takibinin arttığını aktarıyor.",
+      "limit": "Bulgular sektörün bütünü için nedensel bir etkiyi kanıtlamıyor; artışın bir bölümü çalışanların kendi inisiyatifiyle gerçekleşiyor."
+    },
+    "https://www.microsoft.com/en-us/research/publication/the-effects-of-generative-ai-on-high-skilled-work-evidence-from-three-field-experiments-with-software-developers/": {
+      "kind": "research",
+      "topic": "Verimlilik sonuçları bağlama bağlı",
+      "note": "Microsoft, Accenture ve adı açıklanmayan bir şirkette toplam 4.867 geliştiriciyi kapsayan üç saha deneyinin birleştirilmiş analizi; yapay zekâ aracına erişim verilen grupta tamamlanan görev sayısında artış buluyor.",
+      "limit": "Kod tamamlama asistanına erişimin etkisini ölçüyor; farklı görev ve ortamlara doğrudan genellenemez."
+    },
+    "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/": {
+      "kind": "research",
+      "topic": "Verimlilik sonuçları bağlama bağlı",
+      "note": "2025 başındaki araçlarla 16 deneyimli açık kaynak geliştiricisi ve 246 görev üzerinde yapılan rastgele kontrollü deneyde, yapay zekâ kullanımına izin verilen görevlerin tamamlanma süresi uzadı.",
+      "limit": "Küçük ve deneyimli bir grubu, o dönemin araçlarını ölçüyor; METR sonuçların güncelliğini yitirdiğini kendisi de belirtiyor."
+    },
+    "https://metr.org/blog/2026-02-24-uplift-update/": {
+      "kind": "research",
+      "topic": "Verimlilik sonuçları bağlama bağlı",
+      "note": "METR, yeni çalışmasının seçilim ve ölçüm sorunları nedeniyle güncel kazanım büyüklüğüne güvenilir bir yanıt vermediğini ve deney tasarımını değiştirdiğini açıklıyor; daha fazla hızlanmanın olası olduğunu belirtiyor.",
+      "limit": "Bir yöntem güncellemesidir; 2025 sonu verilerinden hesaplanan yeni tahminler geniş güven aralıklarına sahiptir ve METR bunları kazanımın büyüklüğü için yalnızca çok zayıf kanıt sayıyor."
+    },
+    "https://www.anthropic.com/research/AI-assistance-coding-skills": {
+      "kind": "research",
+      "topic": "Öğrenme ve mesleki gelişim",
+      "note": "Çoğu başlangıç düzeyindeki 52 yazılım geliştiricisiyle yapılan kontrollü çalışma; yeni bir Python kütüphanesi öğrenilirken yapay zekâ erişimi verilen grupta hemen sonraki kavrama sınavında daha düşük başarı buluyor.",
+      "limit": "Kullanım biçimlerine ilişkin alt grup gözlemleri nedensellik kanıtlamıyor; çalışma uzun vadeli beceri kaybını göstermiyor."
+    },
+    "https://www.ilo.org/publications/generative-ai-and-jobs-2025-update": {
+      "kind": "institutional-view",
+      "topic": "İstihdam ve çalışan katılımı",
+      "note": "ILO’nun 2025 değerlendirmesi otomasyona maruz kalmayı doğrudan iş kaybıyla eşitlemiyor; çoğu iş için dönüşümün önemini ve sürecin sosyal diyalogla yönetilmesi gerektiğini vurguluyor.",
+      "limit": "Yazılım çalışanları için iş kaybı olmayacağına dair bir güvence değildir."
+    },
+    "https://daniel.haxx.se/blog/2025/07/14/death-by-a-thousand-slops/": {
+      "kind": "field-report",
+      "topic": "Açık kaynakta doğrulama yükü",
+      "note": "curl’ün kurucusu Daniel Stenberg, doğrulanmamış ve düşük nitelikli güvenlik bildirimlerinin ekip üzerindeki zaman ve yıpranma maliyetini kendi projesinin deneyimi üzerinden anlatıyor.",
+      "limit": "Tek bir projenin deneyimidir; yapay zekâ destekli katkıların tümünün niteliksiz olduğu anlamına gelmez. Yazarın Ekim 2026 tarihli güncel değerlendirmesi gündem seçkisinde yer alıyor."
+    },
+    "https://dora.dev/research/2025/dora-report/": {
+      "kind": "research",
+      "topic": "Araçlarla birlikte çalışma düzenini iyileştirmek",
+      "note": "DORA 2025 raporu, yapay zekânın kuruluşların mevcut güçlü ve zayıf yönlerini büyüttüğünü, yatırım getirisinin çalışma sisteminin iyileştirilmesiyle yakından ilişkili olduğunu vurguluyor.",
+      "limit": "Bir sektör raporudur; Google Cloud bünyesindeki DORA programı tarafından yayımlanır."
+    }
+  }
+}

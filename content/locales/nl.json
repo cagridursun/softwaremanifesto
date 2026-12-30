@@ -1,0 +1,115 @@
+{
+  "news": {
+    "kinds": {
+      "news": "Nieuws",
+      "research": "Onderzoek",
+      "analysis": "Analyse",
+      "field-report": "Praktijkervaring",
+      "institutional-view": "Standpunt van een organisatie"
+    },
+    "topics": {
+      "workforce": "Arbeidsmarkt",
+      "education": "Opleiding",
+      "productivity": "Productiviteit",
+      "software-quality": "Softwarekwaliteit",
+      "open-source": "Open source",
+      "developer-experience": "Ervaring van ontwikkelaars"
+    },
+    "records": {
+      "stenberg-report-volume-2026-10": {
+        "title": "Beveiligingsmeldingen met AI-hulp bij curl: het probleem is nu de hoeveelheid",
+        "digest": "De oprichter van curl schrijft dat beveiligingsmeldingen die met hulp van AI worden opgesteld sinds het voorjaar van 2026 meestal kloppen maar langer zijn dan nodig, en dat het negeren ervan gebruikers onbeschermd zou laten. Het echte probleem is volgens hem het volume van de honderden meldingen van de afgelopen maanden; meldingen van lage kwaliteit met verzonnen inhoud zijn sinds het voorjaar vrijwel verdwenen.",
+        "limit": "Dit is de eigen ervaring van de beheerder van één project; de tekst geeft geen gemeten percentage."
+      },
+      "msr-what-ai-unlocked-2026-10": {
+        "title": "Welke deuren heeft AI voor ontwikkelaars geopend?",
+        "digest": "In een enquête onder 331 softwareontwikkelaars bij Microsoft beschrijft 45% van de antwoorden bekend werk dat sneller gaat, 36,9% werk dat eerder buiten bereik lag en 12,4% nieuw werk dat draait om het aansturen van AI-agents. De auteurs wijzen op het verschil tussen het eigen oordeelsvermogen versterken en het kwijtraken.",
+        "limit": "Een preprint (arXiv) op basis van zelfrapportage bij één bedrijf; de bron vermeldt alleen de maand."
+      },
+      "reuters-india-skills-2026-05": {
+        "title": "Gevraagde vaardigheden verschuiven in de technologiecentra van India",
+        "digest": "De verantwoordelijke voor digitale operaties van Kimberly-Clark in India zei op een bijeenkomst van Reuters in Bengaluru dat bedrijven in deze centra niet alleen op programmeren letten, maar ook meer gewicht geven aan domein- en productkennis.",
+        "limit": "Dit is de waarneming van één bestuurder van een bedrijf; het is geen meting van de sector als geheel."
+      },
+      "reuters-sthree-software-hiring-2026-03": {
+        "title": "SThree: vraag naar softwareontwikkelaars neemt af",
+        "digest": "SThree, een wervings- en selectiebureau voor technologie en engineering, meldde dat de netto-honoraria in de periode december–februari met 8% daalden, en met 14% in technologie, het grootste segment. De CEO zei dat de vraag naar softwareontwikkelaars is afgenomen en de vraag naar sommige IT-functies is toegenomen; het bericht brengt dit beeld in verband met terughoudendheid door AI.",
+        "limit": "Gebaseerd op de kwartaalcijfers van één bedrijf en het oordeel van de bestuurder; het is geen meting van de arbeidsmarkt als geheel."
+      },
+      "dora-balancing-ai-tensions-2026-03": {
+        "title": "Van AI-gebruik naar een effectief softwareontwikkelproces: de spanningen in evenwicht brengen",
+        "digest": "De auteurs van DORA melden dat AI het schrijven van code versnelt, maar dat een aanzienlijk deel van de gewonnen tijd opgaat aan het controleren van het resultaat. Ze bespreken de spanningen tussen snelheid en verificatie, het opbouwen van deskundigheid en de overgang van prototype naar productie, en raden aan impact te meten in plaats van output.",
+        "limit": "Gebaseerd op een thematische analyse van 1.110 open enquête-antwoorden van software-engineers bij Google in het derde kwartaal van 2025; zelfrapportage van één bedrijf."
+      },
+      "anthropic-coding-skills-2026-01": {
+        "title": "Hoe beïnvloedt AI-ondersteuning het opbouwen van programmeervaardigheden?",
+        "digest": "In een gerandomiseerd gecontroleerd experiment met 52 software-engineers, de meesten aan het begin van hun loopbaan, scoorde de groep die een nieuwe Python-bibliotheek met AI-hulp leerde lager op een begripstoets direct daarna (ongeveer 50% tegenover 67%). Het verschil in de tijd die de taak kostte, was statistisch niet significant.",
+        "limit": "De steekproef is klein en de meting vond direct na de taak plaats; het toont geen verlies van vaardigheden op de lange termijn aan."
+      }
+    }
+  },
+  "sources": {
+    "kinds": {
+      "research": "Onderzoeksresultaat",
+      "news": "Nieuws",
+      "field-report": "Praktijkervaring",
+      "institutional-view": "Standpunt van een organisatie"
+    },
+    "notes": {
+      "https://www.universityofcalifornia.edu/news/ai-promised-free-workers-time-uc-berkeley-haas-researchers-found-opposite": {
+        "topic": "Werkdruk en het volgen van parallelle taken",
+        "note": "Een etnografisch onderzoek van acht maanden door onderzoekers van UC Berkeley Haas bij één technologiebedrijf met ongeveer 200 medewerkers; het beschrijft dat het takenpakket breder werd, de grenzen van rust vervaagden en het volgen van gelijktijdige taken toenam.",
+        "limit": "De bevindingen bewijzen geen oorzakelijk effect voor de hele sector; een deel van de toename kwam voort uit eigen initiatief van werkenden."
+      },
+      "https://www.microsoft.com/en-us/research/publication/the-effects-of-generative-ai-on-high-skilled-work-evidence-from-three-field-experiments-with-software-developers/": {
+        "topic": "Productiviteitsresultaten hangen af van de context",
+        "note": "Een gecombineerde analyse van drie veldexperimenten met in totaal 4.867 ontwikkelaars bij Microsoft, Accenture en een niet nader genoemd bedrijf; ze vindt een toename van het aantal afgeronde taken in de groep met toegang tot een AI-tool.",
+        "limit": "Het onderzoek meet het effect van toegang tot een assistent voor codeaanvulling; het is niet zonder meer te veralgemenen naar andere taken en omgevingen."
+      },
+      "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/": {
+        "topic": "Productiviteitsresultaten hangen af van de context",
+        "note": "In een gerandomiseerd gecontroleerd experiment met de tools van begin 2025, 16 ervaren opensourceontwikkelaars en 246 taken, duurden taken waarbij AI was toegestaan langer.",
+        "limit": "Het meet een kleine, ervaren groep en de tools van die periode; METR geeft zelf aan dat de resultaten verouderd zijn."
+      },
+      "https://metr.org/blog/2026-02-24-uplift-update/": {
+        "topic": "Productiviteitsresultaten hangen af van de context",
+        "note": "METR legt uit dat het nieuwe onderzoek door selectie- en meetproblemen geen betrouwbaar antwoord geeft op de omvang van de huidige winst en dat de opzet van het experiment wordt aangepast; een grotere versnelling is volgens METR waarschijnlijk.",
+        "limit": "Dit is een methodologische update; de nieuwe schattingen op basis van gegevens van eind 2025 hebben brede betrouwbaarheidsintervallen en METR beschouwt ze slechts als zeer zwak bewijs voor de omvang van de winst."
+      },
+      "https://www.anthropic.com/research/AI-assistance-coding-skills": {
+        "topic": "Leren en professionele ontwikkeling",
+        "note": "Een gecontroleerd onderzoek met 52 softwareontwikkelaars, de meesten op instapniveau; het vindt lagere scores op een begripstoets direct daarna in de groep die AI-toegang had bij het leren van een nieuwe Python-bibliotheek.",
+        "limit": "De waarnemingen per subgroep over gebruikspatronen bewijzen geen oorzakelijk verband; het onderzoek toont geen verlies van vaardigheden op de lange termijn aan."
+      },
+      "https://www.ilo.org/publications/generative-ai-and-jobs-2025-update": {
+        "topic": "Werkgelegenheid en inspraak van werkenden",
+        "note": "De beoordeling van de IAO uit 2025 stelt blootstelling aan automatisering niet gelijk aan baanverlies; ze benadrukt dat het bij de meeste banen om verandering gaat en dat het proces via sociale dialoog moet worden begeleid.",
+        "limit": "Het is geen garantie dat er voor softwarewerkers geen banen verloren gaan."
+      },
+      "https://daniel.haxx.se/blog/2025/07/14/death-by-a-thousand-slops/": {
+        "topic": "De verificatielast in open source",
+        "note": "Daniel Stenberg, oprichter van curl, beschrijft vanuit de ervaring van zijn eigen project wat ongeverifieerde beveiligingsmeldingen van lage kwaliteit het team kosten aan tijd en slijtage.",
+        "limit": "Dit is de ervaring van één project; het betekent niet dat alle bijdragen met AI-hulp van slechte kwaliteit zijn. De geactualiseerde beoordeling van de auteur uit oktober 2026 staat in de nieuwsselectie."
+      },
+      "https://dora.dev/research/2025/dora-report/": {
+        "topic": "De manier van werken verbeteren, samen met de tools",
+        "note": "Het DORA-rapport 2025 benadrukt dat AI de bestaande sterke en zwakke punten van organisaties uitvergroot en dat het rendement op de investering nauw samenhangt met het verbeteren van het werksysteem.",
+        "limit": "Een sectorrapport, uitgegeven door het DORA-programma van Google Cloud."
+      }
+    }
+  },
+  "changelog": {
+    "0.1-draft": [
+      "Het eerste concept, bestaande uit twaalf principes, de tekst van de individuele ondertekening en de toezeggingen van bedrijven, is opengesteld voor reacties."
+    ],
+    "0.2-draft": [
+      "De opening en meerdere principes zijn herschreven zodat elk principe op zichzelf kan staan wanneer het wordt gedeeld; in de inleiding en in de toezegging zijn oproepen tot actie toegevoegd; er zijn twee toezeggingen van bedrijven bijgekomen; het recht om los te koppelen en het recht om zich te organiseren zijn duidelijker verwoord."
+    ],
+    "1.0-draft": [
+      "Taalcorrectie vóór publicatie: elf zinnen zijn duidelijker geformuleerd. De betekenis van de principes en de eisen is niet veranderd."
+    ],
+    "1.0": [
+      "De eerste versie is opengesteld voor ondertekening."
+    ]
+  }
+}

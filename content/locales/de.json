@@ -1,0 +1,115 @@
+{
+  "news": {
+    "kinds": {
+      "news": "Nachricht",
+      "research": "Forschung",
+      "analysis": "Analyse",
+      "field-report": "Praxisbericht",
+      "institutional-view": "Position einer Institution"
+    },
+    "topics": {
+      "workforce": "Arbeitsmarkt",
+      "education": "Ausbildung",
+      "productivity": "Produktivität",
+      "software-quality": "Softwarequalität",
+      "open-source": "Open Source",
+      "developer-experience": "Erfahrung der Entwickelnden"
+    },
+    "records": {
+      "stenberg-report-volume-2026-10": {
+        "title": "KI-gestützte Sicherheitsmeldungen bei curl: Das Problem ist jetzt die Menge",
+        "digest": "Der Gründer von curl schreibt, dass mit KI-Unterstützung erstellte Sicherheitsmeldungen seit dem Frühjahr 2026 meist zutreffen, aber länger sind als nötig, und dass es die Nutzenden schutzlos ließe, sie zu ignorieren. Die eigentliche Schwierigkeit sei die Menge: Hunderte von Meldungen der letzten Monate. Minderwertige, erfundene Meldungen seien dagegen seit dem Frühjahr fast ganz ausgeblieben.",
+        "limit": "Es handelt sich um die eigene Erfahrung des Maintainers eines einzelnen Projekts; der Beitrag nennt keinen gemessenen Anteil."
+      },
+      "msr-what-ai-unlocked-2026-10": {
+        "title": "Welche Türen hat KI den Entwickelnden geöffnet?",
+        "digest": "In einer Befragung von 331 Softwareentwicklerinnen und -entwicklern bei Microsoft beschreiben 45 % der Antworten vertraute Arbeit, die schneller geht, 36,9 % Arbeit, die zuvor außer Reichweite lag, und 12,4 % neue Arbeit, die sich um das Steuern von KI-Agenten dreht. Die Autorinnen und Autoren weisen auf den Unterschied hin, ob das eigene Urteilsvermögen gestärkt wird oder verloren geht.",
+        "limit": "Ein Preprint (arXiv) auf Grundlage von Selbstauskünften aus einem einzelnen Unternehmen; die Quelle nennt nur den Monat."
+      },
+      "reuters-india-skills-2026-05": {
+        "title": "In Indiens Technologiezentren verschieben sich die erwarteten Fähigkeiten",
+        "digest": "Auf einer Reuters-Veranstaltung in Bengaluru sagte der Leiter des digitalen Betriebs von Kimberly-Clark in Indien, Unternehmen reiche in diesen Zentren allein das Programmieren nicht mehr; sie legten auch Gewicht auf Fach- und Produktwissen.",
+        "limit": "Es handelt sich um die Beobachtung einer einzelnen Führungskraft; sie ist keine Messung für die gesamte Branche."
+      },
+      "reuters-sthree-software-hiring-2026-03": {
+        "title": "SThree: Nachfrage nach Stellen in der Softwareentwicklung lässt nach",
+        "digest": "Der auf Technologie und Ingenieurwesen spezialisierte Personalvermittler SThree meldete für Dezember bis Februar einen Rückgang der Nettohonorare um 8 %, im größten Bereich Technologie um 14 %. Der Vorstandschef sagte, die Nachfrage nach Stellen in der Softwareentwicklung habe nachgelassen, während die Nachfrage nach einigen IT-Stellen gestiegen sei; der Bericht bringt dieses Bild mit KI-bedingter Zurückhaltung in Verbindung.",
+        "limit": "Beruht auf den Quartalszahlen eines einzelnen Unternehmens und der Einschätzung seiner Führungskraft; keine Messung des gesamten Arbeitsmarkts."
+      },
+      "dora-balancing-ai-tensions-2026-03": {
+        "title": "Von der KI-Einführung zum wirksamen Einsatz in der Softwareentwicklung: Spannungen ausbalancieren",
+        "digest": "Die Autorinnen und Autoren von DORA berichten, dass KI die Codeerzeugung beschleunigt, ein erheblicher Teil der gewonnenen Zeit aber in die Überprüfung der Ergebnisse fließt. Sie erörtern die Spannungen zwischen Tempo und Überprüfung, den Aufbau von Fachkenntnis und den Übergang vom Prototyp in den Produktivbetrieb und empfehlen, Wirkung statt Ausstoß zu messen.",
+        "limit": "Beruht auf einer thematischen Auswertung von 1.110 offenen Umfrageantworten von Softwareingenieurinnen und -ingenieuren bei Google im dritten Quartal 2025; Selbstauskünfte aus einem einzelnen Unternehmen."
+      },
+      "anthropic-coding-skills-2026-01": {
+        "title": "Wie wirkt sich KI-Unterstützung auf den Aufbau von Programmierkenntnissen aus?",
+        "digest": "In einer randomisierten kontrollierten Studie mit 52 Softwareingenieurinnen und -ingenieuren, überwiegend am Berufsanfang, schnitt die Gruppe, die eine neue Python-Bibliothek mit KI-Unterstützung lernte, im unmittelbar anschließenden Verständnistest schlechter ab (rund 50 % gegenüber 67 %). Der Unterschied bei der Bearbeitungszeit war statistisch nicht signifikant.",
+        "limit": "Die Stichprobe ist klein und die Messung erfolgte direkt nach der Aufgabe; sie belegt keinen langfristigen Verlust von Fähigkeiten."
+      }
+    }
+  },
+  "sources": {
+    "kinds": {
+      "research": "Forschungsergebnis",
+      "news": "Nachricht",
+      "field-report": "Praxisbericht",
+      "institutional-view": "Position einer Institution"
+    },
+    "notes": {
+      "https://www.universityofcalifornia.edu/news/ai-promised-free-workers-time-uc-berkeley-haas-researchers-found-opposite": {
+        "topic": "Arbeitsverdichtung und das Verfolgen paralleler Aufgaben",
+        "note": "Eine achtmonatige ethnografische Studie von Forschenden der UC Berkeley Haas in einem einzelnen Technologieunternehmen mit rund 200 Beschäftigten; sie beschreibt, dass sich der Aufgabenumfang ausweitete, die Grenzen der Erholung verschwammen und das Verfolgen gleichzeitiger Aufgaben zunahm.",
+        "limit": "Die Ergebnisse belegen keinen ursächlichen Effekt für die gesamte Branche; ein Teil des Anstiegs ging auf die eigene Initiative der Beschäftigten zurück."
+      },
+      "https://www.microsoft.com/en-us/research/publication/the-effects-of-generative-ai-on-high-skilled-work-evidence-from-three-field-experiments-with-software-developers/": {
+        "topic": "Produktivitätsergebnisse hängen vom Kontext ab",
+        "note": "Eine zusammengefasste Auswertung dreier Feldexperimente mit insgesamt 4.867 Entwickelnden bei Microsoft, Accenture und einem nicht genannten Unternehmen; sie stellt in der Gruppe mit Zugang zu einem KI-Werkzeug einen Anstieg der erledigten Aufgaben fest.",
+        "limit": "Gemessen wird die Wirkung des Zugangs zu einem Assistenten für Codevervollständigung; das lässt sich nicht ohne Weiteres auf andere Aufgaben und Umgebungen übertragen."
+      },
+      "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/": {
+        "topic": "Produktivitätsergebnisse hängen vom Kontext ab",
+        "note": "In einer randomisierten kontrollierten Studie mit den Werkzeugen von Anfang 2025, 16 erfahrenen Open-Source-Entwickelnden und 246 Aufgaben dauerten Aufgaben, bei denen KI erlaubt war, länger.",
+        "limit": "Untersucht wurden eine kleine, erfahrene Gruppe und die damaligen Werkzeuge; METR weist selbst darauf hin, dass die Ergebnisse überholt sind."
+      },
+      "https://metr.org/blog/2026-02-24-uplift-update/": {
+        "topic": "Produktivitätsergebnisse hängen vom Kontext ab",
+        "note": "METR erläutert, dass die neue Studie wegen Auswahl- und Messproblemen keine verlässliche Antwort auf die Größe der aktuellen Gewinne gibt und dass der Versuchsaufbau geändert wird; eine stärkere Beschleunigung sei wahrscheinlich.",
+        "limit": "Es handelt sich um eine methodische Aktualisierung; die neuen, aus Daten von Ende 2025 berechneten Schätzungen haben breite Konfidenzintervalle, und METR hält sie nur für sehr schwache Belege für die Größe des Gewinns."
+      },
+      "https://www.anthropic.com/research/AI-assistance-coding-skills": {
+        "topic": "Lernen und berufliche Entwicklung",
+        "note": "Eine kontrollierte Studie mit 52 Softwareentwickelnden, überwiegend auf Einstiegsniveau; in der Gruppe mit KI-Zugang beim Erlernen einer neuen Python-Bibliothek fiel der unmittelbar anschließende Verständnistest schlechter aus.",
+        "limit": "Die Beobachtungen zu Nutzungsmustern in Untergruppen belegen keine Ursächlichkeit; die Studie belegt keinen langfristigen Verlust von Fähigkeiten."
+      },
+      "https://www.ilo.org/publications/generative-ai-and-jobs-2025-update": {
+        "topic": "Beschäftigung und Beteiligung der Beschäftigten",
+        "note": "Die Einschätzung der ILO von 2025 setzt die Betroffenheit durch Automatisierung nicht mit Arbeitsplatzverlust gleich; sie betont, dass es bei den meisten Tätigkeiten um Wandel geht und dass der Prozess im sozialen Dialog gestaltet werden muss.",
+        "limit": "Das ist keine Zusicherung, dass es für Beschäftigte in der Softwarebranche keine Arbeitsplatzverluste geben wird."
+      },
+      "https://daniel.haxx.se/blog/2025/07/14/death-by-a-thousand-slops/": {
+        "topic": "Die Prüflast in Open Source",
+        "note": "Daniel Stenberg, Gründer von curl, schildert anhand der Erfahrung seines eigenen Projekts, was ungeprüfte Sicherheitsmeldungen von geringer Qualität das Team an Zeit und Kraft kosten.",
+        "limit": "Es handelt sich um die Erfahrung eines einzelnen Projekts; daraus folgt nicht, dass alle KI-gestützten Beiträge von geringer Qualität sind. Die aktualisierte Einschätzung des Autors vom Oktober 2026 steht in der Auswahl unter „Aktuelles“."
+      },
+      "https://dora.dev/research/2025/dora-report/": {
+        "topic": "Mit den Werkzeugen auch die Arbeitsweise verbessern",
+        "note": "Der DORA-Bericht 2025 betont, dass KI die vorhandenen Stärken und Schwächen von Organisationen verstärkt und dass der Ertrag der Investition eng mit der Verbesserung des Arbeitssystems zusammenhängt.",
+        "limit": "Ein Branchenbericht; er wird vom DORA-Programm bei Google Cloud herausgegeben."
+      }
+    }
+  },
+  "changelog": {
+    "0.1-draft": [
+      "Der erste Entwurf mit zwölf Grundsätzen, dem Text der persönlichen Unterschrift und den Zusagen der Unternehmen wurde zur Rückmeldung geöffnet."
+    ],
+    "0.2-draft": [
+      "Der Einstieg und mehrere Grundsätze wurden umformuliert, damit jeder für sich allein verständlich ist, wenn er geteilt wird; Einleitung und persönliche Unterschrift enthalten nun Aufforderungen zum Handeln; zwei Zusagen der Unternehmen wurden ergänzt; das Recht, abzuschalten, und das Recht auf Organisation sind klarer formuliert."
+    ],
+    "1.0-draft": [
+      "Sprachliche Überarbeitung vor der Veröffentlichung: Elf Sätze sind klarer formuliert. Die Bedeutung der Grundsätze und Forderungen hat sich nicht geändert."
+    ],
+    "1.0": [
+      "Die erste Version wurde zur Unterzeichnung geöffnet."
+    ]
+  }
+}

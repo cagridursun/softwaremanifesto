@@ -1,0 +1,34 @@
+# Dependencies and build output
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local database, trial versions, backups and the tombstone log
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+
+# Secrets and the live data processing configuration (including its translations)
+.env
+.env.*
+!.env.example
+config/data-processing.json
+config/data-processing.??.json
+
+# Temporary output
+tmp/
+*.log
+.DS_Store
+Thumbs.db
+.next-verify/
+
+# Backups of the deployed site
+deploy/backups/
+
+# Working notes that are not part of the public project
+docs/internal/
+.claude/

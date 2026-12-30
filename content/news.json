@@ -1,0 +1,129 @@
+{
+  "lastUpdated": "2026-11-12",
+  "kinds": {
+    "news": {
+      "name": "Haber",
+      "group": "news"
+    },
+    "research": {
+      "name": "Araştırma",
+      "group": "research-opinion"
+    },
+    "analysis": {
+      "name": "Analiz",
+      "group": "research-opinion"
+    },
+    "field-report": {
+      "name": "Saha deneyimi",
+      "group": "research-opinion"
+    },
+    "institutional-view": {
+      "name": "Kurum görüşü",
+      "group": "research-opinion"
+    }
+  },
+  "topics": {
+    "workforce": "İş gücü",
+    "education": "Eğitim",
+    "productivity": "Üretkenlik",
+    "software-quality": "Yazılım kalitesi",
+    "open-source": "Açık kaynak",
+    "developer-experience": "Geliştirici deneyimi"
+  },
+  "records": [
+    {
+      "id": "stenberg-report-volume-2026-10",
+      "title": "curl’de yapay zekâ destekli güvenlik bildirimleri: sorun artık hacim",
+      "originalTitle": "ignore the slop",
+      "publisher": "daniel.haxx.se · Daniel Stenberg",
+      "link": "https://daniel.haxx.se/blog/2026/10/22/ignore-the-slop/",
+      "date": "2026-10-22",
+      "kind": "field-report",
+      "topics": [
+        "open-source",
+        "software-quality"
+      ],
+      "digest": "curl’ün kurucusu, yapay zekâ desteğiyle hazırlanan güvenlik bildirimlerinin 2026 baharından beri çoğunlukla isabetli ama gereğinden uzun olduğunu, bu bildirimleri yok saymanın kullanıcıları korumasız bırakacağını yazıyor. Asıl zorluğun, son aylarda gelen yüzlerce bildirimin hacmi olduğunu belirtiyor; düşük kaliteli, uydurma içerikli bildirimlerin ise bahardan beri neredeyse kesildiğini yazıyor.",
+      "limit": "Tek bir projenin bakımcısının kendi deneyimidir; ölçülmüş bir oran sunmaz.",
+      "verification": "Kaynak sayfası 12 Kasım 2026’da açılarak başlık ve tarih kontrol edildi."
+    },
+    {
+      "id": "msr-what-ai-unlocked-2026-10",
+      "title": "Yapay zekâ geliştiricilere hangi kapıları açtı?",
+      "originalTitle": "\"To Boldly Go Where No One Has Gone Before\": What Has AI Let Developers Unlock?",
+      "publisher": "Microsoft Research",
+      "link": "https://www.microsoft.com/en-us/research/publication/to-boldly-go-where-no-one-has-gone-before-what-has-ai-let-developers-unlock/",
+      "date": "2026-10",
+      "kind": "research",
+      "topics": [
+        "developer-experience",
+        "productivity"
+      ],
+      "digest": "Microsoft’ta 331 yazılım geliştiriciyle yapılan ankette yanıtların %45’i bildik işlerin hızlanmasını, %36,9’u daha önce erişilemeyen işleri, %12,4’ü yapay zekâ ajanlarını yönlendirmeye dönük yeni işleri anlatıyor. Yazarlar, geliştiricinin muhakemesini güçlendirmesi ile onu yitirmesi arasındaki ayrıma dikkat çekiyor.",
+      "limit": "Tek şirkette toplanan öz bildirime dayanan bir ön baskıdır (arXiv); kaynak yalnızca ay bilgisi veriyor.",
+      "verification": "Kaynak sayfası 12 Kasım 2026’da açılarak başlık ve tarih kontrol edildi."
+    },
+    {
+      "id": "reuters-india-skills-2026-05",
+      "title": "Hindistan’daki teknoloji merkezlerinde beceri beklentileri değişiyor",
+      "originalTitle": "AI shift forces skills rethink at India tech hubs, Kimberly-Clark executive says",
+      "publisher": "Reuters",
+      "link": "https://www.reuters.com/world/india/ai-shift-forces-skills-rethink-india-tech-hubs-kimberly-clark-executive-says-2026-05-20/",
+      "date": "2026-05-20",
+      "kind": "news",
+      "topics": [
+        "workforce",
+        "education"
+      ],
+      "digest": "Kimberly-Clark’ın Hindistan’daki dijital operasyon yöneticisi, Reuters’ın Bengaluru’daki etkinliğinde şirketlerin bu merkezlerde yalnızca kodlamanın yetmediğini, alan ve ürün bilgisine de ağırlık verdiğini söyledi.",
+      "limit": "Tek bir şirket yöneticisinin gözlemidir; sektörün geneline ilişkin bir ölçüm sunmaz.",
+      "verification": "reuters.com 12 Kasım 2026’da otomatik erişime kapalıydı; başlık, tarih ve içerik Reuters imzalı yeniden yayınlardan teyit edildi."
+    },
+    {
+      "id": "reuters-sthree-software-hiring-2026-03",
+      "title": "SThree: Yazılım geliştirme rollerine talep yavaşladı",
+      "originalTitle": "SThree posts 8% drop in net fees, announces CFO resignation",
+      "publisher": "Reuters",
+      "link": "https://www.reuters.com/sustainability/sustainable-finance-reporting/sthree-posts-8-drop-net-fees-announces-cfo-resignation-2026-03-17/",
+      "date": "2026-03-17",
+      "kind": "news",
+      "topics": [
+        "workforce"
+      ],
+      "digest": "Teknoloji ve mühendislik alanında işe yerleştirme yapan SThree, aralık–şubat döneminde net ücret gelirinin %8, en büyük kolu olan teknolojide %14 gerilediğini açıkladı. Şirketin CEO’su yazılım geliştirme rollerine talebin yavaşladığını, bazı BT rollerine talebin arttığını söyledi; haber bu tabloyu yapay zekâ kaynaklı temkinle ilişkilendiriyor.",
+      "limit": "Tek bir şirketin çeyreklik sonuçlarına ve yöneticisinin değerlendirmesine dayanır; iş gücü piyasasının geneli için ölçüm değildir.",
+      "verification": "reuters.com 12 Kasım 2026’da otomatik erişime kapalıydı; başlık, tarih ve içerik Reuters imzalı yeniden yayınlardan teyit edildi."
+    },
+    {
+      "id": "dora-balancing-ai-tensions-2026-03",
+      "title": "Yapay zekâ kullanımından etkili yazılım geliştirme sürecine: gerilimleri dengelemek",
+      "originalTitle": "Balancing AI tensions: Moving from AI adoption to effective SDLC use",
+      "publisher": "DORA",
+      "link": "https://dora.dev/insights/balancing-ai-tensions/",
+      "date": "2026-03-10",
+      "kind": "analysis",
+      "topics": [
+        "productivity",
+        "software-quality"
+      ],
+      "digest": "DORA yazarları, yapay zekânın kod üretimini hızlandırdığını ama kazanılan zamanın önemli bölümünün çıktıyı doğrulamaya gittiğini aktarıyor. Hız ile doğrulama, uzmanlık kazanımı ve prototipten üretime geçiş arasındaki gerilimleri tartışıp çıktı yerine etkiyi ölçmeyi öneriyor.",
+      "limit": "Google’daki yazılım mühendislerinin 2025’in üçüncü çeyreğinde verdiği 1.110 açık uçlu anket yanıtının tematik incelemesine dayanır; tek şirkete ait öz bildirimdir.",
+      "verification": "Kaynak sayfası 12 Kasım 2026’da açılarak başlık ve tarih kontrol edildi."
+    },
+    {
+      "id": "anthropic-coding-skills-2026-01",
+      "title": "Yapay zekâ desteği kodlama becerilerinin oluşumunu nasıl etkiliyor?",
+      "originalTitle": "How AI assistance impacts the formation of coding skills",
+      "publisher": "Anthropic",
+      "link": "https://www.anthropic.com/research/AI-assistance-coding-skills",
+      "date": "2026-01-29",
+      "kind": "research",
+      "topics": [
+        "education"
+      ],
+      "digest": "Çoğu mesleğinin başındaki 52 yazılım mühendisiyle yapılan rastgele kontrollü deneyde, yeni bir Python kütüphanesini yapay zekâ desteğiyle öğrenen grup hemen ardından yapılan kavrama sınavında daha düşük sonuç aldı (yaklaşık %50’ye karşı %67). Görevi tamamlama süresindeki fark istatistiksel olarak anlamlı değildi.",
+      "limit": "Örneklem küçüktür ve ölçüm görevin hemen sonrasına aittir; uzun vadeli beceri kaybını göstermez.",
+      "verification": "Kaynak sayfası 12 Kasım 2026’da açılarak başlık ve tarih kontrol edildi."
+    }
+  ]
+}

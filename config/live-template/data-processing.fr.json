@@ -1,0 +1,87 @@
+{
+  "dataController": {
+    "name": "FILL_IN",
+    "address": "FILL_IN",
+    "contactChannel": "FILL_IN",
+    "representative": "FILL_IN"
+  },
+  "collectionMethod": "Les enregistrements sont collectés par voie électronique, uniquement au moyen des boutons et formulaires de participation du site et par l’action du visiteur lui-même.",
+  "purposes": {
+    "signature": {
+      "name": "Signature",
+      "description": "Enregistrer ta signature avec la version que tu as lue, te permettre de la retirer et afficher le nombre total de signatures.",
+      "basisDescription": "Loi turque n° 6698 (KVKK), art. 5/1 et 6/3-a ; RGPD, art. 6, § 1, point a, et art. 9, § 2, point a.",
+      "dataCategories": [
+        "Identifiant aléatoire du navigateur",
+        "Version signée et empreinte du contenu",
+        "Langue du texte signé",
+        "Date et heure de l’opération",
+        "Version de la notice d’information et du texte de consentement affichés"
+      ],
+      "specialCategoryAssessment": "Cet enregistrement peut donner une idée de tes opinions politiques, philosophiques ou syndicales sur le monde du travail. C’est pourquoi nous le protégeons comme une donnée relevant des catégories particulières et ne le traitons qu’avec ton consentement explicite.",
+      "consentText": "Je donne mon consentement explicite à ce que ma signature, en tant qu’enregistrement pouvant révéler mon opinion sur le monde du travail, soit conservée sous un identifiant aléatoire lié à ce navigateur et ajoutée au nombre total de signatures."
+    },
+    "reaction": {
+      "name": "Soutien au projet",
+      "description": "Enregistrer ton soutien au projet, te permettre de le retirer et afficher le nombre total de soutiens.",
+      "basisDescription": "Loi turque n° 6698 (KVKK), art. 5/1 et 6/3-a ; RGPD, art. 6, § 1, point a, et art. 9, § 2, point a.",
+      "dataCategories": [
+        "Identifiant aléatoire du navigateur",
+        "Principe ou projet soutenu",
+        "Date et heure de l’opération",
+        "Version de la notice d’information et du texte de consentement affichés"
+      ],
+      "specialCategoryAssessment": "Cet enregistrement peut donner une idée de tes opinions politiques, philosophiques ou syndicales sur le monde du travail. C’est pourquoi nous le protégeons comme une donnée relevant des catégories particulières et ne le traitons qu’avec ton consentement explicite.",
+      "consentText": "Je donne mon consentement explicite à ce que mon soutien au projet, en tant qu’enregistrement pouvant révéler mon opinion, soit conservé sous un identifiant aléatoire lié à ce navigateur et ajouté au nombre total de soutiens."
+    },
+    "suggestion": {
+      "name": "Proposition et avis",
+      "description": "Transmettre ta proposition ou ton avis à l’éditeur, te montrer sa réponse motivée et améliorer le manifeste.",
+      "basisDescription": "Loi turque n° 6698 (KVKK), art. 5/1 et 6/3-a ; RGPD, art. 6, § 1, point a, et art. 9, § 2, point a.",
+      "dataCategories": [
+        "Identifiant aléatoire du navigateur",
+        "Titre, texte et motivation de la proposition (texte libre)",
+        "Principe concerné et version lue",
+        "Langue utilisée",
+        "État éditorial et motivation",
+        "Date et heure de l’opération",
+        "Version de la notice d’information et du texte de consentement affichés"
+      ],
+      "specialCategoryAssessment": "Le texte que tu écris peut révéler tes opinions, ton état de santé ou ton appartenance syndicale. Nous te demandons de ne pas écrire ce type d’informations ; si tu le fais, nous ne traitons le texte qu’avec ton consentement explicite.",
+      "consentText": "Je donne mon consentement explicite à ce que ma proposition ou mon avis, même s’ils contiennent des informations révélant mon opinion, soient conservés sous un identifiant aléatoire lié à ce navigateur afin que l’éditeur les examine, qu’une réponse motivée me soit donnée et que le manifeste soit amélioré."
+    },
+    "comment": {
+      "name": "Commentaire public",
+      "description": "Publier ton commentaire sous le principe, visible par tout le monde et sans ton nom, et te permettre de le supprimer.",
+      "basisDescription": "Loi turque n° 6698 (KVKK), art. 5/1 et 6/3-a ; RGPD, art. 6, § 1, point a, et art. 9, § 2, point a.",
+      "dataCategories": [
+        "Identifiant aléatoire du navigateur",
+        "Texte du commentaire (texte libre, public)",
+        "Principe commenté",
+        "Date et heure de l’opération et langue de l’interface",
+        "Version de la notice d’information et du texte de consentement affichés"
+      ],
+      "specialCategoryAssessment": "Le texte que tu écris peut révéler tes opinions, ton état de santé ou ton appartenance syndicale. Nous te demandons de ne pas écrire ce type d’informations ; si tu le fais, nous ne traitons le texte qu’avec ton consentement explicite.",
+      "consentText": "Je donne mon consentement explicite à ce que mon commentaire, même s’il contient des informations révélant mon opinion, soit publié sans mon nom et visible par tout le monde, et conservé sous un identifiant aléatoire lié à ce navigateur pour que je puisse le supprimer."
+    }
+  },
+  "securityLog": {
+    "description": "Pour prévenir les abus, une empreinte conçue pour ne pas être réversible est calculée à partir de l’adresse IP ; elle n’est conservée qu’en mémoire, pendant une heure au plus. Seuls le type et l’heure de l’événement sont inscrits dans la base de données. Base juridique : intérêt légitime (KVKK, art. 5/2-f ; RGPD, art. 6, § 1, point f). L’hébergeur conserve en outre pendant FILL_IN jours des journaux d’accès contenant l’adresse IP, l’heure d’accès et la page demandée."
+  },
+  "backup": {
+    "description": "FILL_IN"
+  },
+  "recipients": [
+    "FILL_IN"
+  ],
+  "hosting": {
+    "provider": "FILL_IN",
+    "countries": [
+      "FILL_IN"
+    ],
+    "accessCountries": [
+      "FILL_IN"
+    ],
+    "crossBorderTransfer": "FILL_IN"
+  }
+}

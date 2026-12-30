@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Question, opinion or suggestion / Soru, görüş veya öneri
+    url: https://github.com/cagridursun/softwaremanifesto/discussions
+    about: Public conversation about the manifesto. Türkçe de yazabilirsin.
+  - name: Security problem
+    url: https://github.com/cagridursun/softwaremanifesto/security/advisories/new
+    about: Private report, visible to the maintainers only.

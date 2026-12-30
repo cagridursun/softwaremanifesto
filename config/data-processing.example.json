@@ -1,0 +1,97 @@
+{
+  "synthetic": false,
+  "noticeVersion": "FILL_IN: e.g. 2027-01-15-v1",
+  "noticeDate": "FILL_IN: YYYY-MM-DD",
+  "dataController": {
+    "name": "FILL_IN: real name or legal title of the data controller",
+    "address": "FILL_IN: address for formal notices",
+    "contactChannel": "FILL_IN: email or postal address for data subject requests",
+    "representative": "FILL_IN: identity and contact of the representative, or \"not appointed\" with the reason"
+  },
+  "collectionMethod": "FILL_IN: how the data is collected",
+  "purposes": {
+    "signature": {
+      "name": "Signature per version",
+      "description": "FILL_IN: purpose of processing",
+      "legalBasis": "FILL_IN: explicit-consent | legitimate-interest | other",
+      "basisDescription": "FILL_IN: legal basis under KVKK art. 5/6 and GDPR art. 6/9",
+      "dataCategories": [
+        "FILL_IN"
+      ],
+      "specialCategoryAssessment": "FILL_IN: outcome of the special category assessment",
+      "consentText": "FILL_IN: purpose-specific consent text if the basis is explicit consent; may stay empty otherwise",
+      "consentTextVersion": "FILL_IN: e.g. signature-consent-1",
+      "retentionDays": 0
+    },
+    "reaction": {
+      "name": "Support for principles and for the draft",
+      "description": "FILL_IN",
+      "legalBasis": "FILL_IN",
+      "basisDescription": "FILL_IN",
+      "dataCategories": [
+        "FILL_IN"
+      ],
+      "specialCategoryAssessment": "FILL_IN",
+      "consentText": "FILL_IN",
+      "consentTextVersion": "FILL_IN",
+      "retentionDays": 0
+    },
+    "suggestion": {
+      "name": "Proposals and feedback",
+      "description": "FILL_IN",
+      "legalBasis": "FILL_IN",
+      "basisDescription": "FILL_IN",
+      "dataCategories": [
+        "FILL_IN"
+      ],
+      "specialCategoryAssessment": "FILL_IN",
+      "consentText": "FILL_IN",
+      "consentTextVersion": "FILL_IN",
+      "retentionDays": 0
+    },
+    "comment": {
+      "enabled": false,
+      "enabledNote": "Public comments stay closed in live mode until this is true; while false the fields below may stay unfilled.",
+      "name": "Public comments on a principle",
+      "description": "FILL_IN",
+      "legalBasis": "FILL_IN",
+      "basisDescription": "FILL_IN",
+      "dataCategories": [
+        "FILL_IN"
+      ],
+      "specialCategoryAssessment": "FILL_IN",
+      "consentText": "FILL_IN",
+      "consentTextVersion": "FILL_IN",
+      "retentionDays": 0
+    }
+  },
+  "session": {
+    "idleDays": 0
+  },
+  "securityLog": {
+    "description": "FILL_IN: security records kept by the application and by the hosting layer",
+    "retentionDays": 0
+  },
+  "backup": {
+    "description": "FILL_IN: backup arrangements, encryption and access",
+    "retentionDays": 0
+  },
+  "recipients": [
+    "FILL_IN: recipient groups, including hosting, backup and support services and their sub-processors"
+  ],
+  "hosting": {
+    "provider": "FILL_IN: shown on the contact page",
+    "countries": [
+      "FILL_IN: countries where the data is hosted"
+    ],
+    "accessCountries": [
+      "FILL_IN: countries from which the data is accessed"
+    ],
+    "crossBorderTransfer": "FILL_IN: transfer mechanism if any (GDPR Chapter V, KVKK art. 9); otherwise how transfers are avoided"
+  },
+  "approval": {
+    "controllerApproved": false,
+    "approvedBy": "FILL_IN: person who approved",
+    "date": "FILL_IN: YYYY-MM-DD"
+  }
+}

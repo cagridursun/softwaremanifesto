@@ -1,0 +1,87 @@
+{
+  "dataController": {
+    "name": "Sample Data Controller (synthetic)",
+    "address": "Sample Neighbourhood, Test Street No. 0, Sample Province (synthetic address)",
+    "contactChannel": "basvuru@ornek.invalid (synthetic; the real address for requests will be entered for live operation)",
+    "representative": "Not appointed (to be assessed by the data controller for live operation)"
+  },
+  "collectionMethod": "Records are collected by electronic means, only through the participation buttons and forms on the site and only by the visitor's own action.",
+  "purposes": {
+    "signature": {
+      "name": "Signature",
+      "description": "To record your signature together with the version you read, to let you withdraw it and to show the total number of signatures.",
+      "basisDescription": "KVKK Art. 5(1) and Art. 6(3)(a); GDPR Art. 6(1)(a) and Art. 9(2)(a).",
+      "dataCategories": [
+        "Random browser ID",
+        "Signed version and content hash",
+        "Language of the signed text",
+        "Time of the action",
+        "Version of the privacy notice and consent text shown"
+      ],
+      "specialCategoryAssessment": "This record may give an idea of your political, philosophical or trade union views on working life. We therefore protect it in the same way as special category personal data and process it only with your explicit consent.",
+      "consentText": "I give my explicit consent to my signature being stored under a random ID tied to this browser, as a record that may reveal my views on working life, and to its being added to the total number of signatures."
+    },
+    "reaction": {
+      "name": "Draft support",
+      "description": "To record your support for the draft, to let you withdraw it and to show the total support count.",
+      "basisDescription": "KVKK Art. 5(1) and Art. 6(3)(a); GDPR Art. 6(1)(a) and Art. 9(2)(a).",
+      "dataCategories": [
+        "Random browser ID",
+        "Principle or draft supported",
+        "Time of the action",
+        "Version of the privacy notice and consent text shown"
+      ],
+      "specialCategoryAssessment": "This record may give an idea of your political, philosophical or trade union views on working life. We therefore protect it in the same way as special category personal data and process it only with your explicit consent.",
+      "consentText": "I give my explicit consent to my support for the draft being stored under a random ID tied to this browser, as a record that may reveal my views, and to its being added to the total support count."
+    },
+    "suggestion": {
+      "name": "Suggestions and feedback",
+      "description": "To pass your suggestion or feedback to the editor, to show you the reasoned reply and to improve the manifesto.",
+      "basisDescription": "KVKK Art. 5(1) and Art. 6(3)(a); GDPR Art. 6(1)(a) and Art. 9(2)(a).",
+      "dataCategories": [
+        "Random browser ID",
+        "Title, text and reasoning of the suggestion (free text)",
+        "Related principle and version read",
+        "Language used",
+        "Editorial status and reasoning",
+        "Time of the action",
+        "Version of the privacy notice and consent text shown"
+      ],
+      "specialCategoryAssessment": "What you write may reveal your views, your health or your trade union membership. We ask you not to include this kind of information; if you do, we process the text only with your explicit consent.",
+      "consentText": "I give my explicit consent to my suggestion or feedback, even if it contains information that reveals my views, being stored under a random ID tied to this browser so that the editor can review it, I can be given a reasoned reply and the manifesto can be improved."
+    },
+    "comment": {
+      "name": "Public comment",
+      "description": "To publish your comment under the principle, publicly and without your name, and to let you delete it.",
+      "basisDescription": "KVKK Art. 5(1) and Art. 6(3)(a); GDPR Art. 6(1)(a) and Art. 9(2)(a).",
+      "dataCategories": [
+        "Random browser ID",
+        "Comment text (free text, public)",
+        "Principle commented on",
+        "Time of the action and interface language",
+        "Version of the privacy notice and consent text shown"
+      ],
+      "specialCategoryAssessment": "What you write may reveal your views, your health or your trade union membership. We ask you not to include this kind of information; if you do, we process the text only with your explicit consent.",
+      "consentText": "I give my explicit consent to my comment, even if it contains information that reveals my views, being published publicly without my name and being stored under a random ID tied to this browser so that I can delete it."
+    }
+  },
+  "securityLog": {
+    "description": "To prevent abuse, a hash that is not intended to be reversible is derived from the IP address; this hash is kept in memory only, for no more than one hour. Only the type and time of the event are written to the database. Legal basis: legitimate interest (KVKK Art. 5(2)(f), GDPR Art. 6(1)(f))."
+  },
+  "backup": {
+    "description": "No automatic backups are made in the local preview. For live operation, the data controller determines the backup arrangements and retention period."
+  },
+  "recipients": [
+    "The manifesto editor only (in the local preview, the user of this computer)"
+  ],
+  "hosting": {
+    "provider": "Local computer (preview)",
+    "countries": [
+      "Local preview: the data does not leave this computer"
+    ],
+    "accessCountries": [
+      "Local preview: no remote access"
+    ],
+    "crossBorderTransfer": "There is no transfer in the local preview. For live operation, GDPR Chapter V and KVKK Art. 9 are assessed separately for hosting, backup, logging and support services and their sub-processors."
+  }
+}

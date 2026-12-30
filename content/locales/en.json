@@ -1,0 +1,115 @@
+{
+  "news": {
+    "kinds": {
+      "news": "News",
+      "research": "Research",
+      "analysis": "Analysis",
+      "field-report": "Field report",
+      "institutional-view": "Institutional view"
+    },
+    "topics": {
+      "workforce": "Workforce",
+      "education": "Education",
+      "productivity": "Productivity",
+      "software-quality": "Software quality",
+      "open-source": "Open source",
+      "developer-experience": "Developer experience"
+    },
+    "records": {
+      "stenberg-report-volume-2026-10": {
+        "title": "AI-assisted security reports at curl: the problem is now volume",
+        "digest": "The founder of curl writes that security reports prepared with AI assistance have, since spring 2026, mostly been accurate but longer than necessary, and that ignoring them would leave users unprotected. He says the real difficulty is the volume of the hundreds of reports received in recent months, and that low-quality, fabricated reports have almost stopped since spring.",
+        "limit": "This is one project maintainer’s own experience; the post offers no measured rate."
+      },
+      "msr-what-ai-unlocked-2026-10": {
+        "title": "What has AI unlocked for developers?",
+        "digest": "In a survey of 331 software developers at Microsoft, 45% of responses describe familiar work done faster, 36.9% work that was previously out of reach and 12.4% new work focused on directing AI agents. The authors draw attention to the difference between developers strengthening their judgement and losing it.",
+        "limit": "A preprint (arXiv) based on self-reports collected at a single company; the source gives only the month."
+      },
+      "reuters-india-skills-2026-05": {
+        "title": "Skill expectations are shifting at India’s tech hubs",
+        "digest": "At a Reuters event in Bengaluru, Kimberly-Clark’s head of digital operations in India said that at these centres coding alone is no longer enough and that companies also place weight on domain and product knowledge.",
+        "limit": "This is one company executive’s observation; it offers no measurement of the sector as a whole."
+      },
+      "reuters-sthree-software-hiring-2026-03": {
+        "title": "SThree: demand for software development roles has slowed",
+        "digest": "SThree, a recruiter for technology and engineering roles, reported that net fees fell 8% in the December–February period, and 14% in technology, its largest segment. The company’s CEO said demand for software development roles had slowed while demand for some IT roles had risen; the report links this picture to AI-related caution.",
+        "limit": "Based on one company’s quarterly results and its executive’s assessment; it is not a measurement of the labour market as a whole."
+      },
+      "dora-balancing-ai-tensions-2026-03": {
+        "title": "From AI adoption to effective use in software delivery: balancing the tensions",
+        "digest": "The DORA authors report that AI speeds up code generation but that a substantial share of the time saved goes into verifying the output. They discuss the tensions between speed and verification, the building of expertise and the move from prototype to production, and recommend measuring impact rather than output.",
+        "limit": "Based on a thematic review of 1,110 open-ended survey responses given by software engineers at Google in the third quarter of 2025; self-reports from a single company."
+      },
+      "anthropic-coding-skills-2026-01": {
+        "title": "How does AI assistance affect the formation of coding skills?",
+        "digest": "In a randomised controlled trial with 52 software engineers, most of them early in their careers, the group that learned a new Python library with AI assistance scored lower on a comprehension quiz taken immediately afterwards (about 50% against 67%). The difference in task completion time was not statistically significant.",
+        "limit": "The sample is small and the measurement was taken right after the task; it does not show long-term skill loss."
+      }
+    }
+  },
+  "sources": {
+    "kinds": {
+      "research": "Research finding",
+      "news": "News",
+      "field-report": "Field report",
+      "institutional-view": "Institutional view"
+    },
+    "notes": {
+      "https://www.universityofcalifornia.edu/news/ai-promised-free-workers-time-uc-berkeley-haas-researchers-found-opposite": {
+        "topic": "Work intensity and tracking parallel tasks",
+        "note": "An eight-month ethnographic study by UC Berkeley Haas researchers at a single technology company of about 200 employees; it reports that the scope of tasks widened, the boundaries of rest eroded and the tracking of simultaneous tasks increased.",
+        "limit": "The findings do not prove a causal effect across the sector; part of the increase came about on workers’ own initiative."
+      },
+      "https://www.microsoft.com/en-us/research/publication/the-effects-of-generative-ai-on-high-skilled-work-evidence-from-three-field-experiments-with-software-developers/": {
+        "topic": "Productivity results depend on context",
+        "note": "A pooled analysis of three field experiments covering 4,867 developers in total at Microsoft, Accenture and an unnamed company; it finds an increase in the number of completed tasks in the group given access to an AI tool.",
+        "limit": "It measures the effect of access to a code completion assistant; it cannot be generalised directly to other tasks and settings."
+      },
+      "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/": {
+        "topic": "Productivity results depend on context",
+        "note": "In a randomised controlled trial with early-2025 tools, involving 16 experienced open-source developers and 246 tasks, tasks on which AI use was allowed took longer to complete.",
+        "limit": "It measures a small, experienced group and the tools of that period; METR itself notes that the results are out of date."
+      },
+      "https://metr.org/blog/2026-02-24-uplift-update/": {
+        "topic": "Productivity results depend on context",
+        "note": "METR explains that, owing to selection and measurement problems, its new study does not give a reliable answer on the size of current gains and that it is changing the design of the experiment; it notes that a greater speed-up is likely.",
+        "limit": "This is a methodological update; the new estimates calculated from late-2025 data have wide confidence intervals, and METR regards them as only very weak evidence for the size of the gain."
+      },
+      "https://www.anthropic.com/research/AI-assistance-coding-skills": {
+        "topic": "Learning and professional development",
+        "note": "A controlled study with 52 software developers, most at entry level; it finds lower performance on a comprehension quiz taken right afterwards in the group given AI access while learning a new Python library.",
+        "limit": "The subgroup observations on patterns of use do not prove causation; the study does not show long-term skill loss."
+      },
+      "https://www.ilo.org/publications/generative-ai-and-jobs-2025-update": {
+        "topic": "Employment and worker participation",
+        "note": "The ILO’s 2025 assessment does not equate exposure to automation with job loss; it stresses that for most jobs what matters is transformation and that the process should be managed through social dialogue.",
+        "limit": "It is not a guarantee that there will be no job losses for software workers."
+      },
+      "https://daniel.haxx.se/blog/2025/07/14/death-by-a-thousand-slops/": {
+        "topic": "The verification burden in open source",
+        "note": "Daniel Stenberg, the founder of curl, describes from his own project’s experience the cost in time and wear on the team of unverified, low-quality security reports.",
+        "limit": "This is one project’s experience; it does not mean that all AI-assisted contributions are of poor quality. The author’s updated assessment from October 2026 is included in the news selection."
+      },
+      "https://dora.dev/research/2025/dora-report/": {
+        "topic": "Improving the way of working alongside the tools",
+        "note": "The DORA 2025 report stresses that AI amplifies an organisation’s existing strengths and weaknesses, and that the return on investment is closely tied to improving the system of work.",
+        "limit": "This is an industry report; it is published by the DORA programme within Google Cloud."
+      }
+    }
+  },
+  "changelog": {
+    "0.1-draft": [
+      "The first draft, consisting of twelve principles, the individual signature text and the company commitments, was opened for feedback."
+    ],
+    "0.2-draft": [
+      "The opening and several principles were reworded so that each can stand alone when shared; calls to act were added to the introduction and the pledge; two company commitments were added; the right to disconnect and the right to organise were stated more plainly."
+    ],
+    "1.0-draft": [
+      "Language edit before publication: eleven sentences were reworded to be clearer. The meaning of the principles and demands has not changed."
+    ],
+    "1.0": [
+      "The first version was opened for signature."
+    ]
+  }
+}

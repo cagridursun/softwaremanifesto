@@ -1,0 +1,64 @@
+# One small Linux VM: the site, Caddy for HTTPS and an on-demand editor tool.
+# Usage: see docs/launch-runbook.md. Exactly one "app" container may run: SQLite has a single writer.
+name: manifesto
+
+x-site: &site
+  image: manifesto
+  init: true
+  security_opt: ['no-new-privileges:true']
+  cap_drop: [ALL]
+  environment:
+    SITE_MODE: live
+    PUBLIC_SITE_URL: https://${SITE_HOST:?set SITE_HOST in deploy/.env}
+    SEARCH_INDEXING: ${SEARCH_INDEXING:-}
+    SITE_LOCALES: ${SITE_LOCALES:-}
+    SECURITY_CONTACT: ${SECURITY_CONTACT:-}
+    PUBLIC_REPOSITORY_URL: ${PUBLIC_REPOSITORY_URL:-}
+    # Caddy is the only way in and writes X-Forwarded-For itself.
+    TRUSTED_PROXY: 'on'
+
+services:
+  app:
+    <<: *site
+    build: ..
+    restart: unless-stopped
+    expose: ['3000']
+    volumes:
+      - data:/data
+      # Read on every request: an edited text or configuration shows without a rebuild.
+      - ../content:/app/content:ro
+      - ../config:/app/config:ro
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [app]
+    ports: ['80:80', '443:443', '443:443/udp']
+    environment:
+      SITE_HOST: ${SITE_HOST:?set SITE_HOST in deploy/.env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+  # docker compose run --rm editor <command>
+  editor:
+    <<: *site
+    profiles: [tools]
+    entrypoint: ['node', 'editor.cjs']
+    volumes:
+      - data:/data
+      - ../content:/app/content
+      - ../config:/app/config:ro
+      - ./backups:/backups
+
+# IPv6 inside the network, so that Caddy sees the real address of IPv6 visitors. Without it Docker hands
+# all of them over under one address and they would share a single rate limit.
+networks:
+  default:
+    enable_ipv6: true
+
+volumes:
+  data:
+  caddy_data:
+  caddy_config:

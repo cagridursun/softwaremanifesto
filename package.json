@@ -1,0 +1,39 @@
+{
+  "name": "software-labour-manifesto",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Website of the Software Labour Manifesto for the Age of Artificial Intelligence",
+  "license": "MIT",
+  "homepage": "https://softwaremanifesto.org",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cagridursun/softwaremanifesto.git"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1 --port 3000",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1 --port 3000",
+    "typecheck": "tsc --noEmit",
+    "editor": "tsx scripts/editor.ts",
+    "purge": "tsx scripts/editor.ts purge",
+    "test:acceptance": "tsx scripts/acceptance.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/special-gothic": "5.3.1",
+    "@fontsource/special-gothic": "5.3.1",
+    "@fontsource/special-gothic-condensed-one": "5.3.1",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

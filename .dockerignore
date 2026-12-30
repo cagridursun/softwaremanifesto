@@ -1,0 +1,19 @@
+# Never part of an image: records, secrets, the live data processing details, backups
+data
+.env
+.env.*
+**/.env
+config/data-processing.json
+config/data-processing.??.json
+deploy
+**/*.sqlite*
+
+node_modules
+.next*
+next-env.d.ts
+*.tsbuildinfo
+tmp
+docs
+.claude
+.git
+*.log

@@ -1,0 +1,29 @@
+{
+	# Caddy writes no access log unless told to. Its error messages would name the visitor's address; those fields are removed.
+	log {
+		format filter {
+			wrap json
+			fields {
+				request>remote_ip delete
+				request>remote_port delete
+				request>client_ip delete
+				request>headers delete
+			}
+		}
+	}
+}
+
+# HTTPS certificates are obtained and renewed automatically. By default Caddy ignores any X-Forwarded-*
+# header sent by a visitor and writes its own, which is what TRUSTED_PROXY=on relies on.
+# The address with www leads to the one without it.
+www.{$SITE_HOST} {
+	redir https://{$SITE_HOST}{uri} permanent
+}
+
+{$SITE_HOST} {
+	encode zstd gzip
+	request_body {
+		max_size 64KB
+	}
+	reverse_proxy app:3000
+}

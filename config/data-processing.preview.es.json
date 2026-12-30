@@ -1,0 +1,87 @@
+{
+  "dataController": {
+    "name": "Responsable del tratamiento de ejemplo (sintético)",
+    "address": "Barrio de Ejemplo, calle de Prueba n.º 0, Provincia de Ejemplo (dirección sintética)",
+    "contactChannel": "basvuru@ornek.invalid (sintético; en el funcionamiento real se indicará la dirección real para presentar solicitudes)",
+    "representative": "No designado (en el funcionamiento real lo valorará el responsable del tratamiento)"
+  },
+  "collectionMethod": "Los registros se recogen por medios electrónicos, únicamente a través de los botones y formularios de participación del sitio y mediante la propia acción del visitante.",
+  "purposes": {
+    "signature": {
+      "name": "Firma",
+      "description": "Guardar tu firma junto con la versión que has leído, permitirte retirarla y mostrar el número total de firmas.",
+      "basisDescription": "Art. 5/1 y art. 6/3-a de la KVKK (Ley turca n.º 6698); art. 6.1.a y art. 9.2.a del RGPD.",
+      "dataCategories": [
+        "Identificador aleatorio del navegador",
+        "Versión firmada y huella del contenido",
+        "Idioma del texto firmado",
+        "Momento de la operación",
+        "Versión del aviso de privacidad y del texto de consentimiento mostrados"
+      ],
+      "specialCategoryAssessment": "Este registro puede dar una idea de tus opiniones políticas, filosóficas o sindicales sobre la vida laboral. Por eso lo protegemos como un dato personal de categoría especial y solo lo tratamos con tu consentimiento explícito.",
+      "consentText": "Doy mi consentimiento explícito para que mi firma, como registro que puede revelar mi opinión sobre la vida laboral, se guarde con un identificador aleatorio vinculado a este navegador y se sume al número total de firmas."
+    },
+    "reaction": {
+      "name": "Apoyo al borrador",
+      "description": "Guardar el apoyo que das al borrador, permitirte retirarlo y mostrar el número total de apoyos.",
+      "basisDescription": "Art. 5/1 y art. 6/3-a de la KVKK (Ley turca n.º 6698); art. 6.1.a y art. 9.2.a del RGPD.",
+      "dataCategories": [
+        "Identificador aleatorio del navegador",
+        "Principio o borrador apoyado",
+        "Momento de la operación",
+        "Versión del aviso de privacidad y del texto de consentimiento mostrados"
+      ],
+      "specialCategoryAssessment": "Este registro puede dar una idea de tus opiniones políticas, filosóficas o sindicales sobre la vida laboral. Por eso lo protegemos como un dato personal de categoría especial y solo lo tratamos con tu consentimiento explícito.",
+      "consentText": "Doy mi consentimiento explícito para que mi apoyo al borrador, como registro que puede revelar mi opinión, se guarde con un identificador aleatorio vinculado a este navegador y se sume al número total de apoyos."
+    },
+    "suggestion": {
+      "name": "Propuestas y opiniones",
+      "description": "Hacer llegar tu propuesta u opinión al editor, mostrarte la respuesta motivada y mejorar el manifiesto.",
+      "basisDescription": "Art. 5/1 y art. 6/3-a de la KVKK (Ley turca n.º 6698); art. 6.1.a y art. 9.2.a del RGPD.",
+      "dataCategories": [
+        "Identificador aleatorio del navegador",
+        "Título, texto y justificación de la propuesta (texto libre)",
+        "Principio relacionado y versión leída",
+        "Idioma utilizado",
+        "Estado editorial y justificación",
+        "Momento de la operación",
+        "Versión del aviso de privacidad y del texto de consentimiento mostrados"
+      ],
+      "specialCategoryAssessment": "El texto que escribes puede revelar tus opiniones, tu estado de salud o tu afiliación sindical. Te pedimos que no incluyas ese tipo de información; si lo haces, solo trataremos el texto con tu consentimiento explícito.",
+      "consentText": "Doy mi consentimiento explícito para que mi propuesta u opinión, aunque contenga información que revele mis opiniones, se guarde con un identificador aleatorio vinculado a este navegador con el fin de que el editor la revise, de que se me dé una respuesta motivada y de mejorar el manifiesto."
+    },
+    "comment": {
+      "name": "Comentario público",
+      "description": "Publicar tu comentario bajo el principio, a la vista de cualquiera y sin tu nombre, y permitirte eliminarlo.",
+      "basisDescription": "Art. 5/1 y art. 6/3-a de la KVKK (Ley turca n.º 6698); art. 6.1.a y art. 9.2.a del RGPD.",
+      "dataCategories": [
+        "Identificador aleatorio del navegador",
+        "Texto del comentario (texto libre, público)",
+        "Principio comentado",
+        "Momento de la operación e idioma de la interfaz",
+        "Versión del aviso de privacidad y del texto de consentimiento mostrados"
+      ],
+      "specialCategoryAssessment": "El texto que escribes puede revelar tus opiniones, tu estado de salud o tu afiliación sindical. Te pedimos que no incluyas ese tipo de información; si lo haces, solo trataremos el texto con tu consentimiento explícito.",
+      "consentText": "Doy mi consentimiento explícito para que mi comentario, aunque contenga información que revele mis opiniones, se publique a la vista de cualquiera y sin mi nombre, y para que se guarde con un identificador aleatorio vinculado a este navegador de modo que yo pueda eliminarlo."
+    }
+  },
+  "securityLog": {
+    "description": "Para evitar abusos, a partir de la dirección IP se genera una huella (hash) que no está pensada para revertirse; se guarda solo en memoria y durante una hora como máximo. En la base de datos solo se anotan el tipo y el momento del suceso. Base jurídica: interés legítimo (art. 5/2-f de la KVKK; art. 6.1.f del RGPD)."
+  },
+  "backup": {
+    "description": "En la vista previa local no se hacen copias de seguridad automáticas. En el funcionamiento real, el responsable del tratamiento determina el régimen y el plazo de las copias."
+  },
+  "recipients": [
+    "Únicamente el editor del manifiesto (en la vista previa local, el usuario de este ordenador)"
+  ],
+  "hosting": {
+    "provider": "Ordenador local (vista previa)",
+    "countries": [
+      "Vista previa local: los datos no salen de este ordenador"
+    ],
+    "accessCountries": [
+      "Vista previa local: sin acceso remoto"
+    ],
+    "crossBorderTransfer": "En la vista previa local no hay transferencias. En el funcionamiento real, los servicios de alojamiento, copias de seguridad, registros (logs) y soporte, así como sus subencargados del tratamiento, se valoran por separado conforme al capítulo V del RGPD y al artículo 9 de la KVKK."
+  }
+}

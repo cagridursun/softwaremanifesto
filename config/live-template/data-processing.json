@@ -1,0 +1,116 @@
+{
+  "synthetic": false,
+  "noticeVersion": "FILL_IN",
+  "noticeDate": "FILL_IN",
+  "dataController": {
+    "name": "FILL_IN",
+    "address": "FILL_IN",
+    "contactChannel": "FILL_IN",
+    "representative": "FILL_IN"
+  },
+  "collectionMethod": "Kişisel veriler yalnızca elektronik ortamda, sitedeki katılım düğmeleri ve formları aracılığıyla, ilgili kişinin kendi işlemiyle toplanır.",
+  "purposes": {
+    "signature": {
+      "enabled": true,
+      "name": "İmza",
+      "description": "İmzanı, okuduğun sürümle birlikte kaydetmek, geri çekebilmeni sağlamak ve toplam imza sayısını göstermek.",
+      "legalBasis": "explicit-consent",
+      "basisDescription": "KVKK m. 5/1 ve m. 6/3-a; GDPR m. 6/1-a ve m. 9/2-a.",
+      "dataCategories": [
+        "Rastgele tarayıcı kimliği",
+        "İmzalanan sürüm ve içerik özeti",
+        "İmza verilen dil",
+        "İşlem zamanı",
+        "Gösterilen aydınlatma ve rıza metni sürümü"
+      ],
+      "specialCategoryAssessment": "Bu kayıt, çalışma yaşamına ilişkin siyasi, felsefi veya sendikal görüşün hakkında fikir verebilir. Bu yüzden onu özel nitelikli kişisel veri gibi koruyor ve yalnızca açık rızanla işliyoruz.",
+      "consentText": "İmzamın, çalışma yaşamına ilişkin görüşümü açığa çıkarabilecek bir kayıt olarak bu tarayıcıya bağlı rastgele bir kimlikle saklanmasına ve toplam imza sayısına eklenmesine açık rıza veriyorum.",
+      "consentTextVersion": "signature-consent-1",
+      "retentionDays": 730
+    },
+    "reaction": {
+      "enabled": false,
+      "name": "Taslak desteği",
+      "description": "Taslağa verdiğin desteği kaydetmek, geri alabilmeni sağlamak ve toplam destek sayısını göstermek.",
+      "legalBasis": "explicit-consent",
+      "basisDescription": "KVKK m. 5/1 ve m. 6/3-a; GDPR m. 6/1-a ve m. 9/2-a.",
+      "dataCategories": [
+        "Rastgele tarayıcı kimliği",
+        "Desteklenen ilke veya taslak",
+        "İşlem zamanı",
+        "Gösterilen aydınlatma ve rıza metni sürümü"
+      ],
+      "specialCategoryAssessment": "Bu kayıt, çalışma yaşamına ilişkin siyasi, felsefi veya sendikal görüşün hakkında fikir verebilir. Bu yüzden onu özel nitelikli kişisel veri gibi koruyor ve yalnızca açık rızanla işliyoruz.",
+      "consentText": "Taslağa verdiğim desteğin, görüşümü açığa çıkarabilecek bir kayıt olarak bu tarayıcıya bağlı rastgele bir kimlikle saklanmasına ve toplam destek sayısına eklenmesine açık rıza veriyorum.",
+      "consentTextVersion": "reaction-consent-1",
+      "retentionDays": 365
+    },
+    "suggestion": {
+      "enabled": true,
+      "name": "Öneri ve görüş",
+      "description": "Önerini veya görüşünü editöre iletmek, gerekçeli yanıtı sana göstermek ve manifestoyu geliştirmek.",
+      "legalBasis": "explicit-consent",
+      "basisDescription": "KVKK m. 5/1 ve m. 6/3-a; GDPR m. 6/1-a ve m. 9/2-a.",
+      "dataCategories": [
+        "Rastgele tarayıcı kimliği",
+        "Öneri başlığı, metni ve gerekçesi (serbest metin)",
+        "İlgili ilke ve okunan sürüm",
+        "Kullanılan dil",
+        "Editoryal durum ve gerekçe",
+        "İşlem zamanı",
+        "Gösterilen aydınlatma ve rıza metni sürümü"
+      ],
+      "specialCategoryAssessment": "Yazdığın metin görüşlerini, sağlığını veya sendika üyeliğini açığa çıkarabilir. Bu tür bilgileri yazmamanı isteriz; yazarsan metni yalnızca açık rızanla işleriz.",
+      "consentText": "Önerimin veya görüşümün, içinde görüşümü açığa çıkaran bilgiler olsa bile, editörce incelenmesi, bana gerekçeli yanıt verilmesi ve manifestonun geliştirilmesi için bu tarayıcıya bağlı rastgele bir kimlikle saklanmasına açık rıza veriyorum.",
+      "consentTextVersion": "suggestion-consent-1",
+      "retentionDays": 365
+    },
+    "comment": {
+      "enabled": false,
+      "name": "Herkese açık yorum",
+      "description": "Yorumunu ilkenin altında herkese açık ve adın olmadan yayımlamak, onu silebilmeni sağlamak.",
+      "legalBasis": "explicit-consent",
+      "basisDescription": "KVKK m. 5/1 ve m. 6/3-a; GDPR m. 6/1-a ve m. 9/2-a.",
+      "dataCategories": [
+        "Rastgele tarayıcı kimliği",
+        "Yorum metni (serbest metin, herkese açık)",
+        "Yorum yapılan ilke",
+        "İşlem zamanı ve arayüz dili",
+        "Gösterilen aydınlatma ve rıza metni sürümü"
+      ],
+      "specialCategoryAssessment": "Yazdığın metin görüşlerini, sağlığını veya sendika üyeliğini açığa çıkarabilir. Bu tür bilgileri yazmamanı isteriz; yazarsan metni yalnızca açık rızanla işleriz.",
+      "consentText": "Yorumumun, içinde görüşümü açığa çıkaran bilgiler olsa bile, adım olmadan herkese açık yayımlanmasına ve onu silebilmem için bu tarayıcıya bağlı rastgele bir kimlikle saklanmasına açık rıza veriyorum.",
+      "consentTextVersion": "comment-consent-1",
+      "retentionDays": 365
+    }
+  },
+  "session": {
+    "idleDays": 180
+  },
+  "securityLog": {
+    "description": "Kötüye kullanımı önlemek için IP adresinden, geri döndürülmesi amaçlanmayan bir özet üretilir; bu özet yalnızca bellekte ve en çok bir saat tutulur. Veritabanına yalnızca olayın türü ve zamanı yazılır. Dayanak: meşru menfaat (KVKK m. 5/2-f, GDPR m. 6/1-f). Barındırma hizmeti ayrıca IP adresi, erişim zamanı ve istenen sayfayı içeren erişim kayıtlarını FILL_IN gün tutar.",
+    "retentionDays": 30
+  },
+  "backup": {
+    "description": "FILL_IN",
+    "retentionDays": 30
+  },
+  "recipients": [
+    "FILL_IN"
+  ],
+  "hosting": {
+    "provider": "FILL_IN",
+    "countries": [
+      "FILL_IN"
+    ],
+    "accessCountries": [
+      "FILL_IN"
+    ],
+    "crossBorderTransfer": "FILL_IN"
+  },
+  "approval": {
+    "controllerApproved": false,
+    "approvedBy": "FILL_IN",
+    "date": "FILL_IN"
+  }
+}
